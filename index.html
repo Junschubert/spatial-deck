@@ -453,6 +453,40 @@ button { font: inherit; color: inherit; touch-action: manipulation; }
 .zq-bits .bx { background: var(--green); color: var(--on-green); }
 .zq-bits .by { background: var(--s3); color: var(--on-dark); }
 .zq-lb { fill: var(--surface); } .zq-lb-sel { fill: var(--green); }
+
+/* animated C++ rankflip (9p) */
+.rf-h { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+.rf-h .seg { box-shadow: none; outline: 1px solid var(--surface-2); }
+.rf-stage { position: relative; height: 294px; margin-top: 4px; }
+.rf-row { position: absolute; left: 0; right: 0; top: 0; height: 34px; display: grid; grid-template-columns: 44px 148px minmax(0, 1fr) 82px 176px; align-items: center; gap: 12px; transition: transform .65s var(--ease), opacity .45s var(--ease); }
+.rf-rk { font-size: 15px; font-weight: 800; color: var(--muted); text-align: center; background: var(--surface); border-radius: 6px; padding: 3px 0; }
+.rf-row.hi .rf-rk { background: var(--green); color: var(--on-green); }
+.rf-row.dk .rf-rk { background: var(--tint-1); color: var(--on-dark); }
+.rf-row .lab { font-size: 17px; font-weight: 700; white-space: nowrap; }
+.rf-row .track { height: 26px; background: var(--surface); border-radius: 6px; position: relative; overflow: hidden; }
+.rf-row .fill { position: absolute; left: 0; top: 0; bottom: 0; background: var(--tint-4); border-radius: 6px; transition: width .65s var(--ease); }
+.rf-row.hi .fill { background: var(--green); }
+.rf-row.dk .fill { background: var(--tint-1); }
+.rf-row .val { font-size: 19px; font-weight: 800; text-align: right; }
+.rf-badge { font-size: 14px; font-weight: 700; color: var(--muted); white-space: nowrap; }
+.rf-row.hi .rf-badge { color: var(--green-dark); }
+.rf-row.dk .rf-badge { color: var(--warn); }
+.rf-row.off { opacity: 0; pointer-events: none; }
+
+/* compact cellmap + grid ranking table (13p) */
+.s-cellmap .panel { gap: 12px; }
+.s-cellmap .gridrep > div { padding: 12px 14px; gap: 6px; }
+.s-cellmap .gridrep svg { max-height: 112px; }
+.s-cellmap .gr-map p { font-size: 13.5px; color: var(--muted); line-height: 1.35; }
+.ctab { width: 100%; border-collapse: separate; border-spacing: 0 4px; font-size: 16px; }
+.ctab th { text-align: left; font-size: 14px; font-weight: 600; color: var(--muted); padding: 2px 14px; }
+.ctab td { padding: 8px 14px; background: var(--surface); }
+.ctab td:first-child { border-radius: 8px 0 0 8px; font-weight: 700; }
+.ctab td:last-child { border-radius: 0 8px 8px 0; color: var(--muted); font-size: 15px; }
+.rk { display: inline-block; min-width: 38px; text-align: center; padding: 2px 8px; border-radius: 999px; font-size: 13px; font-weight: 800; margin-right: 8px; }
+.rk1 { background: var(--green); color: var(--on-green); }
+.rk2 { background: var(--surface-2); color: var(--ink); }
+.rk3 { background: var(--tint-1); color: var(--on-dark); }
 </style>
 </head>
 <body>
@@ -573,20 +607,21 @@ button { font: inherit; color: inherit; touch-action: manipulation; }
 
 <section style="--pw:640px" class="screen s-pyresult" data-id="pyresult" data-part="Python" aria-label="Python 결과">
   <div class="panel">
-    <h2 data-in="1">Python은 배열도 포인터라 트리가 밀리지 않는다</h2>
-    <div class="mem" data-in="2">
-      <svg id="mem-svg" viewBox="0 0 1168 170" role="img" aria-label="C++은 점의 id, x, y가 메모리에 연속으로 놓인다. Python은 리스트에 포인터만 연속이고 실제 숫자 객체는 힙 여기저기에 흩어져 있다"></svg>
-      <p class="memk">Python은 점 1개가 포인터 3개 + 객체 3개(약 100B)라, 배열을 써도 값이 흩어져 연속 배치의 캐시 이점이 없다.</p>
-    </div>
-    <div data-in="3"><h3 style="font-size:17px;margin-bottom:8px">Python, N=100만, 반경 1km (µs, 짧을수록 빠름)</h3>
+    <h2 data-in="1">Python에서는 예상대로 <code>quadtree</code>가 선두권이었다</h2>
+    <div data-in="2"><h3 style="font-size:17px;margin-bottom:8px">Python, N=100만, 반경 1km (µs, 짧을수록 빠름)</h3>
       <div class="bars">
         <div class="bar hi"><span class="lab"><code>quadtree</code></span><span class="track"><span class="fill" style="width:65.4%"></span></span><span class="val">404</span></div>
         <div class="bar hi"><span class="lab"><code>kdtree</code></span><span class="track"><span class="fill" style="width:66.2%"></span></span><span class="val">409</span></div>
         <div class="bar hi"><span class="lab"><code>grid_array</code></span><span class="track"><span class="fill" style="width:77%"></span></span><span class="val">476</span></div>
+        <div class="bar"><span class="lab"><code>zorder</code></span><span class="track"><span class="fill" style="width:81.2%"></span></span><span class="val">502</span></div>
         <div class="bar"><span class="lab"><code>grid_hash</code></span><span class="track"><span class="fill" style="width:100%"></span></span><span class="val">618</span></div>
       </div>
-    <p class="lead" style="margin-top:12px">트리와 <code>grid_array</code>는 1.18배 차이로 비슷하다.</p></div>
-    <p class="note">코어 고정 10회 중앙값. <code>zorder</code> 502, <code>sorted_x</code> 2,758, <code>linear</code> 약 59,000µs(59ms)</p>
+    <p class="lead" style="margin-top:10px">예상대로 <code>quadtree</code>가 가장 빨랐고, <code>grid_array</code>와는 1.18배 차이로 비슷하다.</p></div>
+    <div class="mem" data-in="3">
+      <svg id="mem-svg" viewBox="0 0 1168 170" role="img" aria-label="C++은 점의 id, x, y가 메모리에 연속으로 놓인다. Python은 리스트에 포인터만 연속이고 실제 숫자 객체는 힙 여기저기에 흩어져 있다"></svg>
+      <p class="memk">Python은 배열(list)도 포인터라 점 1개가 포인터 3개 + 객체 3개(약 100B)로 흩어져, 연속 배치의 캐시 이점이 없다.</p>
+    </div>
+    <p class="note">코어 고정 10회 중앙값. <code>sorted_x</code> 2,758, <code>linear</code> 약 59,000µs(59ms)</p>
   </div>
 </section>
 
@@ -616,15 +651,19 @@ button { font: inherit; color: inherit; touch-action: manipulation; }
   </div>
 </section>
 
-<section style="--pw:640px" class="screen s-rankflip" data-id="rankflip" data-part="C++" aria-label="순위 반전">
+<section class="screen s-rankflip" data-id="rankflip" data-part="C++" aria-label="순위 반전">
   <div class="panel">
-    <h2 data-in="1">그런데 C++에서는 <code>quadtree</code>만 격자보다 2.3배 느렸다</h2>
-    <div data-in="2"><h3 style="font-size:19px;margin-bottom:8px">C++, N=100만, 반경 1km (µs, 짧을수록 빠름)</h3><div class="bars">
-      <div class="bar hi"><span class="lab"><code>grid_array</code></span><span class="track"><span class="fill" style="width:43%"></span></span><span class="val">5.7</span></div>
-      <div class="bar dk"><span class="lab"><code>quadtree</code></span><span class="track"><span class="fill" style="width:100%"></span></span><span class="val">13.3</span></div></div></div>
-    <p data-in="3" style="font-size:19px">Python에서는 <code>quadtree</code> 404µs, <code>grid_array</code> 476µs로 비슷했다.</p>
-    <p class="lead" data-in="4">알고리즘도 데이터도 같은데, 왜 C++에서만?</p>
-    <p class="note">코어 고정 10회 중앙값</p>
+    <h2 id="rf-h2" data-in="1">그런데 C++에서는 <code>quadtree</code>만 5위로 밀렸다</h2>
+    <div class="rf-h" data-in="2">
+      <h3 style="font-size:18px">C++, N=100만, 반경 1km (µs, 짧을수록 빠름)</h3>
+      <div class="seg" role="group" aria-label="quadtree_pool 비교">
+        <button class="fbtn" id="rf-before" aria-pressed="true">기본 6개</button>
+        <button class="fbtn" id="rf-after" aria-pressed="false"><code>quadtree_pool</code> 적용 ▶</button>
+      </div>
+    </div>
+    <div class="rf-stage" id="rf-stage" data-in="2"></div>
+    <p class="lead" id="rf-lead" data-in="3">Python에서는 선두였던 <code>quadtree</code>가 왜 C++에서만 격자보다 2.3배 느렸을까?</p>
+    <p class="note">코어 고정 10회 중앙값. <code>linear</code> 499µs</p>
   </div>
 </section>
 
@@ -681,12 +720,20 @@ button { font: inherit; color: inherit; touch-action: manipulation; }
   <div class="panel">
     <h2 data-in="1">빈 칸을 버리면 메모리는 1/8~1/33, 대신 검색이 느려진다</h2>
     <div class="gridrep">
-      <div class="gr-map" data-in="2"><h3 class="lbl">같은 지도 8 × 4칸</h3><svg id="gr-map" viewBox="0 0 261 134" role="img" aria-label="8 × 4칸 지도. 가게가 있는 칸은 5개뿐"></svg><p>위 숫자는 칸 번호, 아래 굵은 숫자는 칸 안의 가게 수. 빈 칸 27개를 저장할 것인가, 수업의 희소 행렬과 같은 문제다.</p></div>
-      <div class="gr-col" data-in="2"><h3><code>grid_array</code></h3><svg id="gr-ga" viewBox="0 0 256 132" role="img" aria-label="칸 32개 전부 자리를 잡고, 점은 칸 순서대로 연속"></svg><span class="big">23.6MB</span><p class="q">검색 0.67µs, 가장 빠름</p><p class="py">Python 210.8MB</p></div>
-      <div class="gr-col" data-in="3"><h3><code>grid_hash</code></h3><svg id="gr-gh" viewBox="0 0 256 132" role="img" aria-label="가게 있는 칸 5개만, 목록이 메모리 여기저기"></svg><span class="big">5.0MB</span><p class="q">검색 1.77µs, 2.6배</p><p class="py">Python 15.6MB</p></div>
-      <div class="gr-col" data-in="4"><h3><code>zorder</code></h3><svg id="gr-z" viewBox="0 0 256 132" role="img" aria-label="가게 있는 칸 번호 5개를 정렬해 한 줄로, 점도 연속"></svg><span class="big">2.8MB</span><p class="q">검색 3.42µs, 5.1배</p><p class="py">Python 6.4MB</p></div>
+      <div class="gr-map" data-in="2"><h3 class="lbl">같은 지도 8 × 4칸</h3><svg id="gr-map" viewBox="0 0 261 134" role="img" aria-label="8 × 4칸 지도. 가게가 있는 칸은 5개뿐"></svg><p>빈 칸 27개를 저장할 것인가? 수업의 희소 행렬과 같은 문제다.</p></div>
+      <div class="gr-col" data-in="2"><h3><code>grid_array</code></h3><svg id="gr-ga" viewBox="0 0 256 132" role="img" aria-label="칸 32개 전부 자리를 잡고, 점은 칸 순서대로 연속"></svg></div>
+      <div class="gr-col" data-in="3"><h3><code>grid_hash</code></h3><svg id="gr-gh" viewBox="0 0 256 132" role="img" aria-label="가게 있는 칸 5개만, 목록이 메모리 여기저기"></svg></div>
+      <div class="gr-col" data-in="4"><h3><code>zorder</code></h3><svg id="gr-z" viewBox="0 0 256 132" role="img" aria-label="가게 있는 칸 번호 5개를 정렬해 한 줄로, 점도 연속"></svg></div>
     </div>
-    <p class="note">C++ N=10만, 칸 250m, 반경 1km. 원본 점 데이터는 2.4MB. 같은 250m 칸에서 Python 검색 대가는 2.1배, 칸이 1km면 C++ 1.7배·Python 1.8배. 키는 설명을 위해 칸 번호로 그렸다</p>
+    <table class="ctab" data-in="4" aria-label="격자 3종 속도 vs 메모리 순위">
+      <thead><tr><th>구조</th><th>검색 속도 순위 (C++ / Python)</th><th>메모리 순위 (C++ / Python)</th><th>트레이드오프 요약</th></tr></thead>
+      <tbody>
+        <tr><td><code>grid_array</code></td><td><span class="rk rk1">1위</span><b>0.66µs</b> / 35.1µs</td><td><span class="rk rk3">3위</span><b>23.6MB</b> / 210.8MB</td><td>가장 빠름, 빈 칸 메모리 낭비 큼</td></tr>
+        <tr><td><code>grid_hash</code></td><td><span class="rk rk2">2위</span><b>1.77µs</b> / 44.1µs</td><td><span class="rk rk2">2위</span><b>5.0MB</b> / 15.6MB</td><td>속도·메모리 중간 (목록 분산)</td></tr>
+        <tr><td><code>zorder</code></td><td><span class="rk rk3">3위</span><b>3.42µs</b> / 74.2µs</td><td><span class="rk rk1">1위</span><b>2.8MB</b> / 6.4MB</td><td>메모리 최소 (1/8~1/33), 이진 탐색 대가</td></tr>
+      </tbody>
+    </table>
+    <p class="note">N=10만, 칸 250m, 반경 1km (원본 점 데이터 2.4MB). 250m 검색 대가 C++ 5.1배·Python 2.1배, 1km 칸에서는 C++ 1.7배·Python 1.8배</p>
   </div>
 </section>
 
@@ -1645,6 +1692,57 @@ function cellmapScreen() {
     pts(svg, 96); }
 }
 
+// ---------- 순위 반전 (9p): C++ 전체 순위 + quadtree_pool 적용 모션 ----------
+function rankFlip() {
+  const host = $('rf-stage'); if (!host) return;
+  const MAX = 16.0, ROW_H = 42;
+  const ITEMS = [
+    { id: 'quadtree_pool', label: 'quadtree_pool', us: 4.8, cls: 'hi', note: '13.3 → 4.8µs (2.8배 단축!)' },
+    { id: 'grid_array', label: 'grid_array', us: 5.7, cls: '', note: '' },
+    { id: 'grid_hash', label: 'grid_hash', us: 7.0, cls: '', note: '' },
+    { id: 'zorder', label: 'zorder', us: 7.1, cls: '', note: '' },
+    { id: 'kdtree', label: 'kdtree', us: 7.5, cls: '', note: '' },
+    { id: 'quadtree', label: '포인터 quadtree', us: 13.3, cls: 'dk', note: 'grid_array보다 2.3배 느림' },
+    { id: 'sorted_x', label: 'sorted_x', us: 16.0, cls: '', note: '' },
+  ];
+  const els = new Map();
+  ITEMS.forEach(it => {
+    const row = document.createElement('div');
+    row.className = 'rf-row' + (it.cls ? ' ' + it.cls : '');
+    row.innerHTML = `<span class="rf-rk"></span><span class="lab"><code>${it.label}</code></span><span class="track"><span class="fill" style="width:${(it.us / MAX * 100).toFixed(1)}%"></span></span><span class="val">${it.us.toFixed(1)}µs</span><span class="rf-badge">${it.note}</span>`;
+    host.appendChild(row);
+    els.set(it.id, row);
+  });
+  function render(withPool) {
+    $('rf-before').setAttribute('aria-pressed', String(!withPool));
+    $('rf-after').setAttribute('aria-pressed', String(withPool));
+    $('rf-h2').innerHTML = withPool
+      ? '노드를 배열에 모으자 <code>quadtree_pool</code>이 5위에서 1위로 뒤집혔다'
+      : '그런데 C++에서는 <code>quadtree</code>만 5위로 밀렸다';
+    $('rf-lead').innerHTML = withPool
+      ? '알고리즘·노드 수·Big-O는 그대로인데, 배열에 모으기만 해도 2.8배 빨라졌다. 왜 그럴까?'
+      : 'Python에서는 선두였던 <code>quadtree</code>가 왜 C++에서만 격자보다 2.3배 느렸을까?';
+    const order = withPool
+      ? ['quadtree_pool', 'grid_array', 'grid_hash', 'zorder', 'kdtree', 'quadtree', 'sorted_x']
+      : ['grid_array', 'grid_hash', 'zorder', 'kdtree', 'quadtree', 'sorted_x'];
+    order.forEach((id, idx) => {
+      const el = els.get(id);
+      el.classList.remove('off');
+      el.style.transform = `translateY(${idx * ROW_H}px)`;
+      el.querySelector('.rf-rk').textContent = `${idx + 1}위`;
+    });
+    if (!withPool) {
+      const p = els.get('quadtree_pool');
+      p.classList.add('off');
+      p.style.transform = `translateY(${4 * ROW_H}px)`;
+      p.querySelector('.rf-rk').textContent = '1위';
+    }
+  }
+  $('rf-before').onclick = () => render(false);
+  $('rf-after').onclick = () => render(true);
+  render(false);
+}
+
 // ---------- 언어 배율 막대 ----------
 function ratioBars() {
   const rows = [['linear', 135, 2.5], ['sorted_x', 57, 4.8], ['grid_hash', 40, 4.3], ['grid_array', 37, 35], ['zorder', 30, 17], ['quadtree', 27, 18], ['kdtree', 27, 3.5]];
@@ -1747,7 +1845,7 @@ function main() {
   MV = new MapView($('map'), makeProj(JSON.parse($('data-proj').textContent)), { bg: C['map-bg'] });
   MV.onClick = null;
   $('z-in').onclick = () => MV.zoomBy(1); $('z-out').onclick = () => MV.zoomBy(-1); $('z-home').onclick = () => applyMap(MV.current);
-  setupMaps(); structsScreen(); cacheScreen(); l3Chart(); leafChart(); distBars(); memLayout(); zCurve(); cellmapScreen(); ratioBars(); rootCompare();
+  setupMaps(); structsScreen(); cacheScreen(); l3Chart(); leafChart(); distBars(); memLayout(); zCurve(); cellmapScreen(); rankFlip(); ratioBars(); rootCompare();
   deck(); document.querySelector('.s-structs [data-r="1000"]').click(); fit(); addEventListener('resize', fit);
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', main); else main();
