@@ -737,7 +737,7 @@ button { font: inherit; color: inherit; touch-action: manipulation; }
       <div class="bars" id="ratio-bars" data-in="2"></div>
       <div style="display:grid;gap:12px;align-content:start">
         <div class="fact" data-in="3"><span class="big">검색 27~135배</span>C++은 연속으로 놓인 값을 기계어로 바로 읽는다. Python은 반복할 때마다 인터프리터가 객체를 따라가 타입을 확인한다. 반복이 가장 단순한 <code>linear</code>에서 차이가 가장 컸다.</div>
-        <div class="fact" data-in="4"><span class="big">구축 2.5~35배</span>C로 구현된 내장 함수를 얼마나 쓰느냐에 따라 달라진다. <code>linear</code>는 리스트 복사 위주라 2.5배, <code>zorder</code>는 정렬(C 구현) 비중이 커 17배, <code>grid_array</code>는 점마다 칸 번호를 Python 반복문으로 계산해 35배였다.</div>
+        <div class="fact" data-in="4"><span class="big">구축 2.5~35배</span>C로 구현된 내장 함수를 얼마나 쓰느냐에 따라 달라진다. <code>linear</code>는 리스트 복사 위주라 2.5배, <code>zorder</code>는 정렬은 C로 하지만 점마다 키를 Python 반복문으로 계산해 17배, <code>grid_array</code>는 전 과정을 Python 반복문으로 처리해 35배였다.</div>
       </div>
     </div>
     <p class="note">Python ÷ C++, N=10만, 반경 1km, 코어 고정 10회 중앙값. 공간 인덱스 구조는 27~37배로 1.5배 이내</p>
@@ -972,7 +972,7 @@ button { font: inherit; color: inherit; touch-action: manipulation; }
 <section class="screen" data-id="qa-breakeven" data-part="Q&amp;A" data-hidden data-q="인덱스 만드는 비용은 언제 회수되나?" aria-label="손익분기">
   <div class="panel"><h2>인덱스를 만드는 비용은 언제 회수되나? (<code>linear</code> 대비)</h2>
   <div class="fact"><span class="big">약 118회</span>C++ <code>quadtree_pool</code>: 구축 58ms ÷ 검색 1회당 절약 494µs</div>
-  <div class="fact"><span class="big">약 44회</span>Python <code>quadtree</code>: 구축 2.6초 ÷ 검색 1회당 절약 58.7ms</div>
+  <div class="fact"><span class="big">약 45회</span>Python <code>quadtree</code>: 구축 2.6초 ÷ 검색 1회당 절약 58.7ms</div>
   <p class="lead">지도 서버처럼 검색이 반복되면 금방 회수된다.</p>
   <p class="note">N=100만, 반경 1km, 코어 고정</p></div>
 </section>
