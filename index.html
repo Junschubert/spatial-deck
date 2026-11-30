@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#03C75A">
 <meta name="color-scheme" content="light">
-<meta name="description" content="실제 가게 1,049,316곳으로 8개 공간 자료구조를 Python과 C++에서 비교한 자료구조 팀 프로젝트 발표">
+<meta name="description" content="실제 가게 1,049,316곳으로 핵심 공간 자료구조 5개를 Python과 C++에서 비교한 자료구조 팀 프로젝트 발표">
 <title>내 주변 가게 찾기: 같은 ADT, 다른 메모리 배치</title>
 <style>/* Hallmark · v2.0.0 · shape: presentation deck as a map app (custom) · theme: custom (by request), map-app layout after Naver Map · brand: Naver Map reference (spec 2026-11-27, primary user-supplied) · hero: cover with the search bar and every sample shop on the map · nav: section chips under the search bar, page pill with previous and next · footer: end screen, Q&A chips · posture: committed · signature: the live map, click anywhere and watch the structure answer · surface: 1280x720 projected stage */
 /* Hallmark · critique: a deck read from the back of a lecture room; the panel carries one idea, the map shows it working */
@@ -600,7 +600,7 @@ button { font: inherit; color: inherit; touch-action: manipulation; }
   <p class="mapnote">지도를 누르면 그 자리에서 반경 1km를 다시 찾는다. 서울 표본 9,924곳.</p>
 </section>
 
-<section class="screen s-structs" data-id="structs" data-part="Python" aria-label="사용한 자료구조 8개">
+<section class="screen s-structs" data-id="structs" data-part="Python" aria-label="핵심 자료구조 5개">
   <div class="panel">
     <h2 data-in="1">핵심 자료구조 5개: 배열 1, 격자 2, 트리 2</h2>
     <div class="kinds" role="group" aria-label="자료구조 고르기" data-in="2">
@@ -735,7 +735,7 @@ button { font: inherit; color: inherit; touch-action: manipulation; }
         <div class="fact" data-in="4"><span class="big">구축 2.5~35배</span>C로 구현된 내장 함수를 얼마나 쓰느냐에 따라 달라진다. <code>linear</code>는 리스트 복사 위주라 2.5배, <code>zorder</code>는 정렬(C 구현) 비중이 커 17배, <code>grid_array</code>는 점마다 칸 번호를 Python 반복문으로 계산해 35배였다.</div>
       </div>
     </div>
-    <p class="note">Python ÷ C++, N=10만, 반경 1km, 코어 고정 10회 중앙값. 격자·트리 3종은 27~37배로 1.5배 이내</p>
+    <p class="note">Python ÷ C++, N=10만, 반경 1km, 코어 고정 10회 중앙값. 공간 인덱스 구조는 27~37배로 1.5배 이내</p>
   </div>
 </section>
 
@@ -752,7 +752,7 @@ button { font: inherit; color: inherit; touch-action: manipulation; }
   <div class="panel">
     <h2 id="rf-h2" data-in="1">Python에서는 세 구조가 비슷했다</h2>
     <div class="rf-h" data-in="2">
-      <h3 id="rf-sub" style="font-size:18px">Python 핵심 3종, N=100만, 반경 1km (µs, 짧을수록 빠름)</h3>
+      <h3 id="rf-sub" style="font-size:18px">Python 공간 인덱스 구조, N=100만, 반경 1km (µs, 짧을수록 빠름)</h3>
       <div class="seg" role="group" aria-label="Python · C++ · quadtree_pool 단계 비교">
         <button class="fbtn" id="rf-py" aria-pressed="true">① Python</button>
         <button class="fbtn" id="rf-cpp" aria-pressed="false">② C++ ▶</button>
@@ -1501,7 +1501,7 @@ function setupMaps() {
 
 // ---------- 자료구조 화면 ----------
 const INFO = {
-  linear: ['전부 훑기', '가게를 배열에 그대로 두고, 검색할 때마다 전부 거리를 잰다.', '가장 느리지만 틀릴 수 없어서, 다른 7개 구조의 정답을 맞춰 보는 기준으로 썼다.'],
+  linear: ['전부 훑기', '가게를 배열에 그대로 두고, 검색할 때마다 전부 거리를 잰다.', '가장 느리지만 틀릴 수 없어서, 다른 구조들의 정답을 맞춰 보는 기준으로 썼다.'],
   sorted_x: ['x 범위(띠)를 찾아 그 안만 보기', '가게를 x좌표 순으로 정렬해 둔다.', '원이 걸친 x 범위의 양 끝을 이진 탐색으로 찾고, 그 안의 가게만 거리를 잰다. 띠가 위아래로 길어 y가 먼 가게도 후보가 된다.'],
   grid_array: ['격자: 칸 번호로 바로 찾기', '지도를 같은 크기 칸(1km)으로 나눠 모든 칸을 2차원 배열에 둔다. 빈 칸도 자리를 차지한다.', '좌표 ÷ 칸 크기로 칸 번호가 나온다. 계산 한 번으로 원이 걸친 칸에 바로 가서 그 안의 가게만 거리를 잰다.'],
   grid_hash: ['격자: 가게 있는 칸만 해시에', '가게가 있는 칸만 해시 테이블에 둔다. 빈 칸은 저장하지 않는다.', '칸 번호를 넣으면 그 칸의 가게 목록을 돌려주는 사전(dict)이다. 빈 칸 메모리는 아끼지만, 칸마다 목록이 메모리의 다른 곳에 놓여 grid_array보다 느리다.'],
@@ -1576,9 +1576,9 @@ function structsScreen() {
     let items = [], hot = new Set(), text = '';
     const opened = S.steps.slice(0, S.k).map(s => s.head).filter(e => e && e.type === 'open');
     if (st.kind === 'array') {
-      const n = st.n, slots = 160; items = Array.from({ length: slots }, () => 1);
+      const n = st.n, slots = 1488; items = Array.from({ length: slots }, () => 1);
       if (S.kind === 'sorted_x') { const b = opened[0]; if (b) for (let k = Math.floor(b.from / n * slots); k <= Math.floor((b.to - 1) / n * slots); k++) hot.add(k); text = `x 순 정렬 배열 ${fmt(n)}칸, 띠 구간만 연속으로 읽음`; }
-      else { if (S.k > 0) items.forEach((_, k) => hot.add(k)); text = `가게 ${fmt(n)}곳을 배열에 나란히, 매번 끝까지`; }
+      else { const upto = S.steps.length ? Math.round(slots * S.k / S.steps.length) : 0; for (let k = 0; k < upto; k++) hot.add(k); text = `가게 ${fmt(n)}곳을 배열에 나란히, 매번 끝까지`; }
     } else if (st.kind === 'cells') { items = st.counts.map(c => (c ? 1 : 0)); opened.forEach(e => hot.add(e.cy * I.grid.nx + e.cx)); text = `칸 ${fmt(st.cells)}개를 행 순서로, 빈 칸 ${Math.round(st.empty / st.cells * 100)}%도 자리 차지`; }
     else if (st.kind === 'hash') { items = st.counts.map(() => 1); const pos = new Map(st.keys.map((k, i) => [k, i])); opened.forEach(e => { const p = pos.get(e.cy * I.grid.nx + e.cx); if (p !== undefined) hot.add(p); }); text = `점 있는 칸 ${fmt(st.counts.length)}개만, 칸마다 따로 할당`; }
     else if (st.kind === 'sorted') { items = st.counts.map(() => 1); const pos = new Map(st.keys.map((k, i) => [k, i])); opened.forEach(e => { const p = pos.get(zkey(e.cx, e.cy)); if (p !== undefined) hot.add(p); }); text = `점 있는 칸 ${fmt(st.counts.length)}개를 키 순으로 한 줄에`; }
@@ -1913,7 +1913,7 @@ function rankFlip() {
   const STATES = {
     py: {
       h2: 'Python에서는 세 구조가 비슷했다',
-      sub: 'Python 핵심 3종, N=100만, 반경 1km (µs, 짧을수록 빠름)',
+      sub: 'Python 공간 인덱스 구조, N=100만, 반경 1km (µs, 짧을수록 빠름)',
       lead: 'Python에서는 <code>quadtree</code>·<code>grid_array</code>·<code>zorder</code>가 1.2배 안팎으로 비슷했다. C++로 옮기면 어떻게 될까?',
       note: '코어 고정 10회 중앙값 (Python linear 약 59ms). 막대는 각 언어 내 상대 길이, 1.5배 이내는 비슷',
       order: ['quadtree', 'grid_array', 'zorder'],
@@ -1926,7 +1926,7 @@ function rankFlip() {
     },
     cpp: {
       h2: 'C++에서는 <code>quadtree</code>만 격자보다 2.3배 느려졌다',
-      sub: 'C++ 핵심 3종, N=100만, 반경 1km (µs, 짧을수록 빠름)',
+      sub: 'C++ 공간 인덱스 구조, N=100만, 반경 1km (µs, 짧을수록 빠름)',
       lead: 'Python에서는 격자와 비슷했던 <code>quadtree</code>가 왜 C++에서만 2.3배 느려졌을까?',
       note: '코어 고정 10회 중앙값 (C++ linear 499µs). grid_array·zorder는 1.25배로 비슷, quadtree만 2.3배 차이',
       order: ['grid_array', 'zorder', 'quadtree'],
@@ -1939,7 +1939,7 @@ function rankFlip() {
     },
     pool: {
       h2: '노드를 배열에 모은 <code>quadtree_pool</code>은 2.8배 빨라져 격자와 대등해졌다',
-      sub: 'C++ 핵심 4종, N=100만, 반경 1km (µs, 짧을수록 빠름)',
+      sub: 'C++ 공간 인덱스 구조 (+ quadtree_pool), N=100만, 반경 1km (µs, 짧을수록 빠름)',
       lead: '알고리즘·노드 수·Big-O는 그대로인데, 배열에 모으기만 해도 2.8배 빨라졌다. 왜 그럴까?',
       note: '코어 고정 10회 중앙값 (C++ linear 499µs). quadtree_pool·grid_array·zorder는 1.5배 이내로 비슷',
       order: ['quadtree_pool', 'grid_array', 'zorder', 'quadtree'],
