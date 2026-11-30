@@ -286,8 +286,8 @@ button { font: inherit; color: inherit; touch-action: manipulation; }
 .dist .track { overflow: visible; }
 .dist .val { font-size: 18px; }
 
-/* grid: one map, three ways to store it */
-.gridrep { display: grid; grid-template-columns: 296px repeat(3, minmax(0, 1fr)); gap: 12px; }
+/* grid: one map, two ways to store it */
+.gridrep { display: grid; grid-template-columns: 340px repeat(2, minmax(0, 1fr)); gap: 16px; }
 .gridrep > div { background: var(--surface); border-radius: 14px; padding: 16px 20px; display: flex; flex-direction: column; gap: 8px; }
 .gridrep > .gr-map { background: var(--panel); outline: 1px solid var(--surface-2); outline-offset: -1px; }
 .gr-map p { font-size: 16px; }
@@ -469,16 +469,16 @@ button { font: inherit; color: inherit; touch-action: manipulation; }
 .rf-h { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
 .rf-h .seg { box-shadow: none; outline: 1px solid var(--surface-2); margin-left: 0; }
 .rf-h .seg .fbtn { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; height: 38px; padding: 0 14px; font-size: 14.5px; }
-.rf-stage { position: relative; height: 294px; margin-top: 4px; }
-.rf-row { position: absolute; left: 0; right: 0; top: 0; height: 34px; display: grid; grid-template-columns: 58px 148px minmax(0, 1fr) 82px 184px; align-items: center; gap: 12px; transition: transform .65s var(--ease), opacity .45s var(--ease); }
-.rf-rk { font-size: 13.5px; font-weight: 800; color: var(--muted); text-align: center; background: var(--surface); border-radius: 6px; padding: 4px 0; }
+.rf-stage { position: relative; height: 228px; margin-top: 8px; }
+.rf-row { position: absolute; left: 0; right: 0; top: 0; height: 42px; display: grid; grid-template-columns: 62px 152px minmax(0, 1fr) 86px 190px; align-items: center; gap: 12px; transition: transform .65s var(--ease), opacity .45s var(--ease); }
+.rf-rk { font-size: 14px; font-weight: 800; color: var(--muted); text-align: center; background: var(--surface); border-radius: 6px; padding: 5px 0; }
 .rf-row.hi .rf-rk { background: var(--green); color: var(--on-green); }
 .rf-row.pri .rf-rk { background: var(--green-soft); color: var(--green-dark); }
 .rf-row.dk .rf-rk { background: var(--tint-1); color: var(--on-dark); }
 .rf-row.sub .rf-rk { background: #f6f7f9; color: #9aa0a8; font-weight: 600; }
-.rf-row .lab { font-size: 17px; font-weight: 700; white-space: nowrap; }
+.rf-row .lab { font-size: 18px; font-weight: 700; white-space: nowrap; }
 .rf-row.sub .lab { color: #8c929b; font-weight: 500; }
-.rf-row .track { height: 26px; background: var(--surface); border-radius: 6px; position: relative; overflow: hidden; }
+.rf-row .track { height: 32px; background: var(--surface); border-radius: 6px; position: relative; overflow: hidden; }
 .rf-row .fill { position: absolute; left: 0; top: 0; bottom: 0; background: var(--tint-4); border-radius: 6px; transform-origin: left; transition: width .65s var(--ease); }
 .rf-row.hi .fill, .rf-row.pri .fill { background: var(--green); }
 .rf-row.dk .fill { background: var(--tint-1); }
@@ -498,16 +498,16 @@ button { font: inherit; color: inherit; touch-action: manipulation; }
 .ch-key .ck-sub { background: #dfe4e8; }
 .ch-head { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 10px; }
 
-/* pyresult (6p) full speed bars + similarity reasons */
-.s-pyresult .panel { gap: 12px; padding-top: 24px; padding-bottom: 24px; }
-.s-pyresult .ch-head { margin-bottom: 8px; }
-.s-pyresult .bars { gap: 7px; }
-.s-pyresult .bar { grid-template-columns: 140px minmax(0, 1fr) 126px; }
-.s-pyresult .bar .track { height: 24px; }
-.s-pyresult .bar .val { font-size: 18px; }
-.py-why { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
-.py-why .fact { padding: 13px 18px; font-size: 15.5px; line-height: 1.45; }
-.py-why .fact b { display: block; font-size: 16.5px; margin-bottom: 4px; color: var(--ink); }
+/* pyresult (6p) core 4 speed bars + similarity reasons */
+.s-pyresult .panel { gap: 14px; padding-top: 24px; padding-bottom: 24px; }
+.s-pyresult .ch-head { margin-bottom: 10px; }
+.s-pyresult .bars { gap: 11px; }
+.s-pyresult .bar { grid-template-columns: 144px minmax(0, 1fr) 128px; }
+.s-pyresult .bar .track { height: 32px; }
+.s-pyresult .bar .val { font-size: 20px; }
+.py-why { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.py-why .fact { padding: 15px 20px; font-size: 16px; line-height: 1.48; }
+.py-why .fact b { display: block; font-size: 17px; margin-bottom: 5px; color: var(--ink); }
 
 /* realdata (7p) readable fonts + Python/C++ toggle, zero .note clipping */
 .s-realdata .panel { padding: 16px 28px 18px; gap: 11px; }
@@ -533,24 +533,24 @@ button { font: inherit; color: inherit; touch-action: manipulation; }
 .s-realdata .note { font-size: 14.5px; line-height: 1.4; }
 
 /* compact cellmap + dual bar charts (17p) */
-.s-cellmap .panel { gap: 9px; padding-top: 20px; padding-bottom: 18px; }
-.s-cellmap .gridrep > div { padding: 10px 14px; gap: 5px; }
-.s-cellmap .gridrep svg { max-height: 132px; }
-.s-cellmap .gr-map p { font-size: 13.5px; color: var(--muted); line-height: 1.35; }
+.s-cellmap .panel { gap: 11px; padding-top: 20px; padding-bottom: 18px; }
+.s-cellmap .gridrep > div { padding: 12px 16px; gap: 6px; }
+.s-cellmap .gridrep svg { max-height: 150px; }
+.s-cellmap .gr-map p { font-size: 14px; color: var(--muted); line-height: 1.38; }
 .cm-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 2px; }
 .cm-head .seg { box-shadow: none; outline: 1px solid var(--surface-2); margin-left: 0; }
-.cm-head .seg .fbtn { height: 34px; min-width: 64px; font-size: 14px; }
+.cm-head .seg .fbtn { height: 36px; min-width: 68px; font-size: 14.5px; }
 .cm-charts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
-.cm-card { background: var(--surface); border-radius: 14px; padding: 12px 18px; display: grid; gap: 8px; }
+.cm-card { background: var(--surface); border-radius: 14px; padding: 14px 20px; display: grid; gap: 10px; }
 .cm-card-h { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
-.cm-card-h h3 { font-size: 17px; }
-.cm-card-h .cm-tag { font-size: 13.5px; font-weight: 700; color: var(--green-dark); }
-.cm-card .bars { gap: 8px; }
-.cm-card .bar { grid-template-columns: 106px minmax(0, 1fr) 82px; gap: 10px; }
-.cm-card .bar .lab { font-size: 15.5px; }
-.cm-card .bar .track { height: 24px; background: var(--panel); }
+.cm-card-h h3 { font-size: 17.5px; }
+.cm-card-h .cm-tag { font-size: 14px; font-weight: 700; color: var(--green-dark); }
+.cm-card .bars { gap: 10px; }
+.cm-card .bar { grid-template-columns: 112px minmax(0, 1fr) 86px; gap: 10px; }
+.cm-card .bar .lab { font-size: 16.5px; }
+.cm-card .bar .track { height: 28px; background: var(--panel); }
 .cm-card .bar .fill { transition: width .55s var(--ease); }
-.cm-card .bar .val { font-size: 17px; }
+.cm-card .bar .val { font-size: 18px; }
 </style>
 </head>
 <body>
@@ -571,8 +571,8 @@ button { font: inherit; color: inherit; touch-action: manipulation; }
     <p class="sub" data-in="2">같은 ADT라도 데이터의 모양, 메모리 배치, 언어가 성능을 가른다</p>
     <div class="places" data-in="3">
       <div class="place"><svg class="pin"><use href="#i-pin"/></svg><div><p class="t">전국 영업 중인 가게</p><p class="s">음식점·카페·제과점·미용업 (행안부, 2026.11 기준)</p></div><p class="v">1,049,316곳</p></div>
-      <div class="place"><svg class="pin"><use href="#i-pin"/></svg><div><p class="t">자료구조</p><p class="s">배열 2, 격자 3, 트리 3</p></div><p class="v">8개</p></div>
-      <div class="place"><svg class="pin"><use href="#i-pin"/></svg><div><p class="t">언어</p><p class="s">C++ 8개, Python 7개 구현</p></div><p class="v">Python, C++</p></div>
+      <div class="place"><svg class="pin"><use href="#i-pin"/></svg><div><p class="t">자료구조</p><p class="s">배열 1, 격자 2, 트리 2 (전체 8개 구현 중)</p></div><p class="v">핵심 5개</p></div>
+      <div class="place"><svg class="pin"><use href="#i-pin"/></svg><div><p class="t">언어</p><p class="s">C++ 5개, Python 4개 중심 (전체 8·7개 구현)</p></div><p class="v">Python, C++</p></div>
     </div>
     <div class="team" data-in="4">
       <p class="who"><b>Python</b>신준수, 유다은</p>
@@ -605,11 +605,11 @@ button { font: inherit; color: inherit; touch-action: manipulation; }
 
 <section class="screen s-structs" data-id="structs" data-part="Python" aria-label="사용한 자료구조 8개">
   <div class="panel">
-    <h2 data-in="1">자료구조 8개: 배열 2, 격자 3, 트리 3</h2>
+    <h2 data-in="1">핵심 자료구조 5개: 배열 1, 격자 2, 트리 2</h2>
     <div class="kinds" role="group" aria-label="자료구조 고르기" data-in="2">
-      <p class="grp"><span>배열</span><button class="chip" data-k="linear"><code>linear</code></button><button class="chip sub" data-k="sorted_x"><code>sorted_x</code></button></p>
-      <p class="grp"><span>격자</span><button class="chip" data-k="grid_array"><code>grid_array</code></button><button class="chip sub" data-k="grid_hash"><code>grid_hash</code></button><button class="chip" data-k="zorder"><code>zorder</code></button></p>
-      <p class="grp"><span>트리</span><button class="chip" data-k="quadtree"><code>quadtree</code></button><button class="chip" data-k="quadtree_pool"><code>quadtree_pool</code></button><button class="chip sub" data-k="kdtree"><code>kdtree</code></button></p>
+      <p class="grp"><span>배열</span><button class="chip" data-k="linear"><code>linear</code></button></p>
+      <p class="grp"><span>격자</span><button class="chip" data-k="grid_array"><code>grid_array</code></button><button class="chip" data-k="zorder"><code>zorder</code></button></p>
+      <p class="grp"><span>트리</span><button class="chip" data-k="quadtree"><code>quadtree</code></button><button class="chip" data-k="quadtree_pool"><code>quadtree_pool</code></button></p>
     </div>
     <div class="sel" data-in="3"><p class="name" id="st-name"></p><p class="desc" id="st-desc"></p><p class="sym"><b id="st-bigo"></b>N = 가게 수, c = 연 칸 수, m = 거리를 잰 후보 수</p></div>
     <div data-in="3"><h3 class="lbl" id="st-store-h">데이터의 물리적 배치 (메모리)</h3><canvas id="st-store" width="496" height="64" aria-label="데이터의 물리적 배치"></canvas><p class="soft" id="st-store-t" style="font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis"></p></div>
@@ -639,16 +639,13 @@ button { font: inherit; color: inherit; touch-action: manipulation; }
   <div class="panel">
     <h2 data-in="1">Big-O가 같으면 속도도 비슷할까?</h2>
     <table class="btab" data-in="2">
-      <thead><tr><th>구조</th><th>묶음</th><th>Big-O (평균)</th><th>특징</th></tr></thead>
+      <thead><tr><th>구조</th><th>묶음</th><th>평균 Big-O</th><th>특징</th></tr></thead>
       <tbody>
         <tr><td><code>linear</code></td><td>배열</td><td>O(N)</td><td>전부 훑기, 정답 기준</td></tr>
-        <tr class="g1"><td><code>sorted_x</code></td><td>배열</td><td>O(log N + m)</td><td>x 띠 구간만 검색</td></tr>
-        <tr class="g2"><td><code>grid_array</code></td><td>격자</td><td>O(c + m)</td><td>빈 칸도 저장, 칸 번호를 계산</td></tr>
-        <tr class="g2"><td><code>grid_hash</code></td><td>격자</td><td>O(c + m)</td><td>가게 있는 칸만, 해시</td></tr>
+        <tr><td><code>grid_array</code></td><td>격자</td><td>O(c + m)</td><td>빈 칸도 저장, 칸 번호를 계산</td></tr>
         <tr><td><code>zorder</code></td><td>격자</td><td>O(c log N + m)</td><td>가게 있는 칸만, 정렬 + 이진 탐색</td></tr>
         <tr class="g1"><td><code>quadtree</code></td><td>트리</td><td>O(log N + m)</td><td>몰린 곳만 4등분</td></tr>
         <tr class="g1"><td><code>quadtree_pool</code></td><td>트리</td><td>O(log N + m)</td><td>같은 트리를 배열에 모음</td></tr>
-        <tr><td><code>kdtree</code></td><td>트리</td><td>최악 O(√N + m)</td><td>x, y 번갈아 반씩</td></tr>
       </tbody>
     </table>
     <p class="note">N = 가게 수, c = 연 칸 수, m = 거리를 잰 후보 수. 같은 색 줄은 Big-O가 같다</p>
@@ -669,16 +666,12 @@ button { font: inherit; color: inherit; touch-action: manipulation; }
     <h2 data-in="1">Python에서는 공간 인덱스들이 비슷한 속도였다</h2>
     <div data-in="2">
       <div class="ch-head">
-        <h3 style="font-size:17px">Python 전체 구현 속도, N=100만, 반경 1km (µs, 짧을수록 빠름)</h3>
-        <span class="ch-key"><span><i class="ck-pri"></i>주요 자료구조</span><span><i class="ck-sub"></i>기타</span></span>
+        <h3 style="font-size:18px">Python 핵심 구현 속도, N=100만, 반경 1km (µs, 짧을수록 빠름)</h3>
       </div>
       <div class="bars">
-        <div class="bar hi"><span class="lab"><code>quadtree</code></span><span class="track"><span class="fill" style="width:11.7%"></span></span><span class="val">404µs</span></div>
-        <div class="bar sub"><span class="lab"><code>kdtree</code></span><span class="track"><span class="fill" style="width:11.9%"></span></span><span class="val">409µs</span></div>
-        <div class="bar hi"><span class="lab"><code>grid_array</code></span><span class="track"><span class="fill" style="width:13.8%"></span></span><span class="val">476µs</span></div>
-        <div class="bar hi"><span class="lab"><code>zorder</code></span><span class="track"><span class="fill" style="width:14.6%"></span></span><span class="val">502µs</span></div>
-        <div class="bar sub"><span class="lab"><code>grid_hash</code></span><span class="track"><span class="fill" style="width:17.9%"></span></span><span class="val">618µs</span></div>
-        <div class="bar sub"><span class="lab"><code>sorted_x</code></span><span class="track"><span class="fill" style="width:80.0%"></span></span><span class="val">2,758µs</span></div>
+        <div class="bar hi"><span class="lab"><code>quadtree</code></span><span class="track"><span class="fill" style="width:49.9%"></span></span><span class="val">404µs</span></div>
+        <div class="bar hi"><span class="lab"><code>grid_array</code></span><span class="track"><span class="fill" style="width:58.8%"></span></span><span class="val">476µs</span></div>
+        <div class="bar hi"><span class="lab"><code>zorder</code></span><span class="track"><span class="fill" style="width:62.0%"></span></span><span class="val">502µs</span></div>
         <div class="bar dk broken"><span class="lab"><code>linear</code></span><span class="track"><span class="fill" style="width:100%"></span><span class="brk" aria-hidden="true"></span></span><span class="val">59,068µs</span></div>
       </div>
     </div>
@@ -738,10 +731,10 @@ button { font: inherit; color: inherit; touch-action: manipulation; }
       <div class="bars" id="ratio-bars" data-in="2"></div>
       <div style="display:grid;gap:12px;align-content:start">
         <div class="fact" data-in="3"><span class="big">검색 27~135배</span>C++은 연속으로 놓인 값을 기계어로 바로 읽는다. Python은 반복할 때마다 인터프리터가 객체를 따라가 타입을 확인한다. 반복이 가장 단순한 <code>linear</code>에서 차이가 가장 컸다.</div>
-        <div class="fact" data-in="4"><span class="big">구축 2.5~35배</span>C로 구현된 내장 함수를 얼마나 쓰느냐에 따라 달라진다. <code>kdtree</code>는 대부분 정렬이라(<code>sort</code>는 C 구현) 3.5배, <code>grid_array</code>는 점마다 칸 번호를 Python 반복문으로 계산해 35배였다.</div>
+        <div class="fact" data-in="4"><span class="big">구축 2.5~35배</span>C로 구현된 내장 함수를 얼마나 쓰느냐에 따라 달라진다. <code>linear</code>는 리스트 복사 위주라 2.5배, <code>zorder</code>는 정렬(C 구현) 비중이 커 17배, <code>grid_array</code>는 점마다 칸 번호를 Python 반복문으로 계산해 35배였다.</div>
       </div>
     </div>
-    <p class="note">Python ÷ C++, N=10만, 반경 1km, 코어 고정 10회 중앙값. 격자와 트리끼리는 27~40배로 1.5배 이내</p>
+    <p class="note">Python ÷ C++, N=10만, 반경 1km, 코어 고정 10회 중앙값. 격자·트리 3종은 27~37배로 1.5배 이내</p>
   </div>
 </section>
 
@@ -758,18 +751,15 @@ button { font: inherit; color: inherit; touch-action: manipulation; }
   <div class="panel">
     <h2 id="rf-h2" data-in="1">C++에서는 <code>quadtree</code>만 격자보다 2.3배 느려졌다</h2>
     <div class="rf-h" data-in="2">
-      <h3 style="font-size:18px">C++, N=100만, 반경 1km (µs, 짧을수록 빠름)</h3>
-      <div style="display:flex;align-items:center;gap:14px">
-        <span class="ch-key"><span><i class="ck-pri"></i>주요 자료구조</span><span><i class="ck-sub"></i>기타</span></span>
-        <div class="seg" role="group" aria-label="quadtree_pool 비교">
-          <button class="fbtn" id="rf-before" aria-pressed="true">기본 6개</button>
-          <button class="fbtn" id="rf-after" aria-pressed="false"><code>quadtree_pool</code> 적용 ▶</button>
-        </div>
+      <h3 style="font-size:18px">C++ 핵심 구현 속도, N=100만, 반경 1km (µs, 짧을수록 빠름)</h3>
+      <div class="seg" role="group" aria-label="quadtree_pool 비교">
+        <button class="fbtn" id="rf-before" aria-pressed="true">기본 3개</button>
+        <button class="fbtn" id="rf-after" aria-pressed="false"><code>quadtree_pool</code> 적용 ▶</button>
       </div>
     </div>
     <div class="rf-stage" id="rf-stage" data-in="2"></div>
     <p class="lead" id="rf-lead" data-in="3">Python에서는 격자와 비슷했던 <code>quadtree</code>가 왜 C++에서만 2.3배 느렸을까?</p>
-    <p class="note">코어 고정 10회 중앙값 (선두권 4.8~7.5µs는 인접 1.5배 이내로 비슷). <code>linear</code> 499µs</p>
+    <p class="note">코어 고정 10회 중앙값 (선두권 4.8~7.1µs는 1.5배 이내로 비슷). <code>linear</code> 499µs</p>
   </div>
 </section>
 
@@ -827,7 +817,7 @@ button { font: inherit; color: inherit; touch-action: manipulation; }
     <h2 data-in="1">결론 4. 빈 칸 처리 방식이 메모리를 좌우한다</h2>
     <p class="lead" data-in="2">격자에서 가게가 없는 빈 칸을 버리면 메모리와 속도는 어떻게 바뀔까?</p>
     <div class="tiles" data-tiles="3"></div>
-    <p class="note">결론 4 / 4 · 다음 화면에서 격자 3종의 속도와 메모리 트레이드오프를 비교한다</p>
+    <p class="note">결론 4 / 4 · 다음 화면에서 격자 2종의 속도와 메모리 트레이드오프를 비교한다</p>
   </div>
 </section>
 
@@ -837,17 +827,13 @@ button { font: inherit; color: inherit; touch-action: manipulation; }
     <div class="gridrep">
       <div class="gr-map" data-in="2"><h3 class="lbl">같은 지도 8 × 4칸</h3><svg id="gr-map" viewBox="0 0 261 134" role="img" aria-label="8 × 4칸 지도. 가게가 있는 칸은 5개뿐"></svg><p>빈 칸 27개를 저장할 것인가? 수업의 희소 행렬과 같은 문제다.</p></div>
       <div class="gr-col" data-in="2"><h3><code>grid_array</code></h3><svg id="gr-ga" viewBox="0 0 256 132" role="img" aria-label="칸 32개 전부 자리를 잡고, 점은 칸 순서대로 연속"></svg></div>
-      <div class="gr-col" data-in="3"><h3><code>grid_hash</code></h3><svg id="gr-gh" viewBox="0 0 256 132" role="img" aria-label="가게 있는 칸 5개만, 목록이 메모리 여기저기"></svg></div>
-      <div class="gr-col" data-in="4"><h3><code>zorder</code></h3><svg id="gr-z" viewBox="0 0 256 132" role="img" aria-label="가게 있는 칸 번호 5개를 정렬해 한 줄로, 점도 연속"></svg></div>
+      <div class="gr-col" data-in="3"><h3><code>zorder</code></h3><svg id="gr-z" viewBox="0 0 256 132" role="img" aria-label="가게 있는 칸 번호 5개를 정렬해 한 줄로, 점도 연속"></svg></div>
     </div>
     <div class="cm-head" data-in="4">
-      <span style="font-size:16px;font-weight:700">격자 3종 비교 (N=10만, 칸 250m, 반경 1km)</span>
-      <div style="display:flex;align-items:center;gap:14px">
-        <span class="ch-key"><span><i class="ck-pri"></i>주요 자료구조</span><span><i class="ck-sub"></i>기타</span></span>
-        <div class="seg" role="group" aria-label="언어 선택">
-          <button class="fbtn" data-cm="cpp" aria-pressed="true">C++</button>
-          <button class="fbtn" data-cm="py" aria-pressed="false">Python</button>
-        </div>
+      <span style="font-size:16.5px;font-weight:700">격자 2종 비교 (N=10만, 칸 250m, 반경 1km)</span>
+      <div class="seg" role="group" aria-label="언어 선택">
+        <button class="fbtn" data-cm="cpp" aria-pressed="true">C++</button>
+        <button class="fbtn" data-cm="py" aria-pressed="false">Python</button>
       </div>
     </div>
     <div class="cm-charts" data-in="4">
@@ -1860,14 +1846,10 @@ function cellmapScreen() {
   { const svg = $('gr-ga'); sv('text', { x: 0, y: 14, class: 'st-txt' }, svg, 'start[ ] 칸 32개 전부');
     for (let c = 0; c < 32; c++) sv('rect', { x: (c % 16) * 16, y: 24 + Math.floor(c / 16) * 24, width: 14, height: 22, rx: 2, class: OCC[c] ? 'st-full' : 'st-empty' }, svg);
     pts(svg, 96); }
-  { const svg = $('gr-gh'); sv('text', { x: 0, y: 14, class: 'st-txt' }, svg, '칸 번호 → 따로 만든 목록');
-    const pos = [[0, 26], [128, 26], [56, 62], [160, 96], [0, 104]];
-    keys.forEach((k, i) => { const [x, y] = pos[i]; sv('rect', { x, y, width: 28, height: 24, rx: 3, class: 'st-key' }, svg); sv('text', { x: x + 14, y: y + 17, class: 'st-num', 'text-anchor': 'middle' }, svg, k);
-      for (let j = 0; j < OCC[k]; j++) sv('rect', { x: x + 32 + j * 16, y: y + 1, width: 14, height: 22, rx: 2, class: 'st-pt' }, svg); }); }
   { const svg = $('gr-z'); sv('text', { x: 0, y: 14, class: 'st-txt' }, svg, 'keys[ ] 가게 있는 칸만, 정렬');
     keys.forEach((k, i) => { sv('rect', { x: i * 34, y: 24, width: 30, height: 24, rx: 3, class: 'st-key' }, svg); sv('text', { x: i * 34 + 15, y: 41, class: 'st-num', 'text-anchor': 'middle' }, svg, k); });
     pts(svg, 96); }
-  // 13p 하단: 검색 시간 vs 메모리 사용량 이중 막대 그래프 (C++ / Python 토글)
+  // 17p 하단: 검색 시간 vs 메모리 사용량 이중 막대 그래프 (격자 2종, C++ / Python 토글)
   const CM = {
     cpp: {
       qTag: 'grid_array 가장 빠름 (zorder 5.1배)',
@@ -1875,7 +1857,6 @@ function cellmapScreen() {
       qMax: 3.42, mMax: 23.6,
       rows: [
         { id: 'grid_array', q: 0.66, qTxt: '0.66µs', m: 23.6, mTxt: '23.6MB', qCls: 'hi', mCls: 'dk' },
-        { id: 'grid_hash', q: 1.77, qTxt: '1.77µs', m: 5.0, mTxt: '5.0MB', qCls: 'sub', mCls: 'sub' },
         { id: 'zorder', q: 3.42, qTxt: '3.42µs', m: 2.8, mTxt: '2.8MB', qCls: 'dk', mCls: 'hi' },
       ],
     },
@@ -1885,7 +1866,6 @@ function cellmapScreen() {
       qMax: 74.2, mMax: 210.8,
       rows: [
         { id: 'grid_array', q: 35.1, qTxt: '35.1µs', m: 210.8, mTxt: '210.8MB', qCls: 'hi', mCls: 'dk' },
-        { id: 'grid_hash', q: 44.1, qTxt: '44.1µs', m: 15.6, mTxt: '15.6MB', qCls: 'sub', mCls: 'sub' },
         { id: 'zorder', q: 74.2, qTxt: '74.2µs', m: 6.4, mTxt: '6.4MB', qCls: 'dk', mCls: 'hi' },
       ],
     },
@@ -1915,18 +1895,15 @@ function cellmapScreen() {
   }
 }
 
-// ---------- 순위 반전 (9p): C++ 전체 순위 + quadtree_pool 적용 모션 ----------
+// ---------- 순위 반전 (12p): C++ 핵심 3→4개 속도 비교 + quadtree_pool 적용 모션 ----------
 function rankFlip() {
   const host = $('rf-stage'); if (!host) return;
-  const MAX = 16.0, ROW_H = 42;
+  const MAX = 13.3, ROW_H = 56;
   const ITEMS = [
     { id: 'quadtree_pool', label: 'quadtree_pool', us: 4.8, cls: 'hi', tier: '선두권', note: '13.3 → 4.8µs (2.8배 단축!)' },
     { id: 'grid_array', label: 'grid_array', us: 5.7, cls: 'pri', tier: '선두권', note: '' },
-    { id: 'grid_hash', label: 'grid_hash', us: 7.0, cls: 'sub', tier: '선두권', note: '' },
     { id: 'zorder', label: 'zorder', us: 7.1, cls: 'pri', tier: '선두권', note: '' },
-    { id: 'kdtree', label: 'kdtree', us: 7.5, cls: 'sub', tier: '선두권', note: '' },
     { id: 'quadtree', label: 'quadtree', us: 13.3, cls: 'dk', tier: '뒤처짐', note: 'grid_array보다 2.3배 느림' },
-    { id: 'sorted_x', label: 'sorted_x', us: 16.0, cls: 'sub', tier: '배열', note: '' },
   ];
   const els = new Map(), widths = new Map();
   ITEMS.forEach(it => {
@@ -1948,8 +1925,8 @@ function rankFlip() {
       ? '알고리즘·노드 수·Big-O는 그대로인데, 배열에 모으기만 해도 2.8배 빨라져 격자와 대등해졌다. 왜 그럴까?'
       : 'Python에서는 격자와 비슷했던 <code>quadtree</code>가 왜 C++에서만 2.3배 느렸을까?';
     const order = withPool
-      ? ['quadtree_pool', 'grid_array', 'grid_hash', 'zorder', 'kdtree', 'quadtree', 'sorted_x']
-      : ['grid_array', 'grid_hash', 'zorder', 'kdtree', 'quadtree', 'sorted_x'];
+      ? ['quadtree_pool', 'grid_array', 'zorder', 'quadtree']
+      : ['grid_array', 'zorder', 'quadtree'];
     order.forEach((id, idx) => {
       const el = els.get(id);
       el.classList.remove('off');
@@ -1961,7 +1938,7 @@ function rankFlip() {
       requestAnimationFrame(() => requestAnimationFrame(() => { pf.style.width = widths.get('quadtree_pool'); }));
     } else {
       p.classList.add('off');
-      p.style.transform = `translateY(${4 * ROW_H}px)`;
+      p.style.transform = `translateY(${2 * ROW_H}px)`;
       pf.style.width = '0%';
     }
   }
@@ -1970,13 +1947,12 @@ function rankFlip() {
   render(false);
 }
 
-// ---------- 언어 배율 막대 ----------
+// ---------- 언어 배율 막대 (10p: 핵심 4종) ----------
 function ratioBars() {
-  const PRI = new Set(['linear', 'grid_array', 'zorder', 'quadtree', 'quadtree_pool']);
-  const rows = [['linear', 135, 2.5], ['sorted_x', 57, 4.8], ['grid_hash', 40, 4.3], ['grid_array', 37, 35], ['zorder', 30, 17], ['quadtree', 27, 18], ['kdtree', 27, 3.5]];
+  const rows = [['linear', 135, 2.5], ['grid_array', 37, 35], ['zorder', 30, 17], ['quadtree', 27, 18]];
   const el = $('ratio-bars');
   el.innerHTML = `<div class="bar" style="grid-template-columns:120px minmax(0,1fr) 64px 56px;font-size:14px;color:var(--muted)"><span>구현</span><span>C++이 Python보다 몇 배 빠른가 (검색)</span><span style="text-align:right">검색</span><span style="text-align:right">구축</span></div>` +
-    rows.map(([k, q, b]) => `<div class="bar${k === 'linear' ? ' dk' : PRI.has(k) ? ' hi' : ' sub'}" style="grid-template-columns:120px minmax(0,1fr) 64px 56px"><span class="lab"><code>${k}</code></span><span class="track"><span class="fill" style="width:${(q / 135 * 100).toFixed(1)}%"></span></span><span class="val">${q}배</span><span class="b2">${b}배</span></div>`).join('');
+    rows.map(([k, q, b]) => `<div class="bar${k === 'linear' ? ' dk' : ' hi'}" style="grid-template-columns:120px minmax(0,1fr) 64px 56px"><span class="lab"><code>${k}</code></span><span class="track"><span class="fill" style="width:${(q / 135 * 100).toFixed(1)}%"></span></span><span class="val">${q}배</span><span class="b2">${b}배</span></div>`).join('');
 }
 
 // ---------- 숨김: 격자 vs 쿼드트리 ----------
