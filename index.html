@@ -296,12 +296,16 @@ button { font: inherit; color: inherit; touch-action: manipulation; }
 .gr-col .how { font-size: 15px; color: var(--muted); min-height: 2.9em; }
 .gr-col .big { font-size: 40px; margin-top: 4px; }
 .gr-col .py, .gr-col .q { font-size: 16px; }
-.st-txt { fill: var(--muted); font-size: 13px; font-family: var(--mono); }
-.st-num { fill: var(--ink); font-size: 13px; font-weight: 700; font-family: var(--font); }
+.st-txt { fill: var(--ink); font-size: 13px; font-weight: 700; font-family: var(--font); }
+.st-sub { fill: var(--muted); font-size: 11.5px; font-weight: 500; font-family: var(--font); }
+.st-num { fill: var(--ink); font-size: 12px; font-weight: 800; font-family: var(--font); }
+.st-dim { fill: #9aa0a8; font-size: 10.5px; font-weight: 600; font-family: var(--font); }
 .st-empty { fill: none; stroke: var(--cell-line); stroke-dasharray: 3 2; }
-.st-full { fill: var(--tint-4); stroke: var(--green-dark); }
+.st-full { fill: var(--tint-4); stroke: var(--green-dark); stroke-width: 1.2; }
 .st-pt { fill: var(--green-dark); }
-.st-key { fill: var(--panel); stroke: var(--green-dark); }
+.st-pt-t { fill: var(--on-dark); font-size: 12px; font-weight: 700; font-family: var(--font); }
+.st-grp { fill: var(--green-dark); font-size: 11px; font-weight: 700; font-family: var(--font); }
+.st-key { fill: var(--tint-4); stroke: var(--green-dark); stroke-width: 1.2; }
 
 /* ---------- recommend ---------- */
 .s-recommend { --pw: 760px; }
@@ -811,9 +815,9 @@ button { font: inherit; color: inherit; touch-action: manipulation; }
   <div class="panel">
     <h2 data-in="1">빈 칸을 버리면 메모리는 줄어들지만, 대신 검색이 느려진다</h2>
     <div class="gridrep">
-      <div class="gr-map" data-in="2"><h3 class="lbl">같은 지도 8 × 4칸</h3><svg id="gr-map" viewBox="0 0 261 134" role="img" aria-label="8 × 4칸 지도. 가게가 있는 칸은 5개뿐"></svg><p>빈 칸 27개를 저장할 것인가? 수업의 희소 행렬과 같은 문제다.</p></div>
-      <div class="gr-col" data-in="2"><h3><code>grid_array</code></h3><svg id="gr-ga" viewBox="0 0 256 132" role="img" aria-label="칸 32개 전부 자리를 잡고, 점은 칸 순서대로 연속"></svg></div>
-      <div class="gr-col" data-in="3"><h3><code>zorder</code></h3><svg id="gr-z" viewBox="0 0 256 132" role="img" aria-label="가게 있는 칸 번호 5개를 정렬해 한 줄로, 점도 연속"></svg></div>
+      <div class="gr-map" data-in="2"><h3 class="lbl">같은 지도 8 × 4칸 (번호 0~31)</h3><svg id="gr-map" viewBox="0 0 282 144" role="img" aria-label="0번부터 31번까지 8 × 4칸 지도. 가게 A부터 M이 있는 칸은 5개뿐"></svg><p>빈 칸 27개를 저장할 것인가? 수업의 희소 행렬과 같은 문제다.</p></div>
+      <div class="gr-col" data-in="2"><h3><code>grid_array</code></h3><svg id="gr-ga" viewBox="0 0 364 154" role="img" aria-label="0번부터 31번 칸 전부 자리를 잡고, 가게 A부터 M을 칸 순서대로 연속 저장"></svg></div>
+      <div class="gr-col" data-in="3"><h3><code>zorder</code></h3><svg id="gr-z" viewBox="0 0 364 154" role="img" aria-label="가게 있는 5칸만 번호순으로 저장하고, 가게 A부터 M을 칸 순서대로 연속 저장"></svg></div>
     </div>
     <div class="cm-head" data-in="4">
       <span style="font-size:16.5px;font-weight:700">격자 2종 비교 (N=10만, 칸 250m, 반경 1km)</span>
@@ -1837,21 +1841,58 @@ function distBars() {
   draw('py');
 }
 
-// ---------- 빈 칸: 같은 지도, 세 가지 저장 ----------
+// ---------- 빈 칸: 같은 지도, 두 가지 저장 (grid_array vs zorder) ----------
 function cellmapScreen() {
-  const COLS = 8, ROWS = 4, OCC = { 9: 3, 10: 4, 18: 2, 21: 3, 30: 1 };   // 칸 번호 = 행 × 8 + 열
-  const keys = Object.keys(OCC).map(Number).sort((a, b) => a - b);
-  { const svg = $('gr-map'), s = 30, g = 3;
-    for (let c = 0; c < COLS * ROWS; c++) { const x = (c % COLS) * (s + g), y = 2 + Math.floor(c / COLS) * (s + g), n = OCC[c];
-      sv('rect', { x, y, width: s, height: s, rx: 4, class: n ? 'st-full' : 'st-empty' }, svg);
-      if (n) { sv('text', { x: x + 4, y: y + 12, class: 'st-txt', style: 'font-size:11px' }, svg, c); sv('text', { x: x + s - 4, y: y + s - 4, class: 'st-num', 'text-anchor': 'end', style: 'font-size:14px' }, svg, n); } } }
-  const pts = (svg, y) => { sv('text', { x: 0, y, class: 'st-txt' }, svg, 'pts[ ] 같은 칸 점이 연속'); let x = 0; keys.forEach(k => { for (let j = 0; j < OCC[k]; j++) { sv('rect', { x, y: y + 10, width: 14, height: 22, rx: 2, class: 'st-pt' }, svg); x += 16; } x += 5; }); };
-  { const svg = $('gr-ga'); sv('text', { x: 0, y: 14, class: 'st-txt' }, svg, 'start[ ] 칸 32개 전부');
-    for (let c = 0; c < 32; c++) sv('rect', { x: (c % 16) * 16, y: 24 + Math.floor(c / 16) * 24, width: 14, height: 22, rx: 2, class: OCC[c] ? 'st-full' : 'st-empty' }, svg);
-    pts(svg, 96); }
-  { const svg = $('gr-z'); sv('text', { x: 0, y: 14, class: 'st-txt' }, svg, 'keys[ ] 가게 있는 칸만, 정렬');
-    keys.forEach((k, i) => { sv('rect', { x: i * 34, y: 24, width: 30, height: 24, rx: 3, class: 'st-key' }, svg); sv('text', { x: i * 34 + 15, y: 41, class: 'st-num', 'text-anchor': 'middle' }, svg, k); });
-    pts(svg, 96); }
+  const COLS = 8, ROWS = 4;
+  const SHOPS = { 9: ['A', 'B', 'C'], 10: ['D', 'E', 'F', 'G'], 18: ['H', 'I'], 21: ['J', 'K', 'L'], 30: ['M'] };
+  const keys = Object.keys(SHOPS).map(Number).sort((a, b) => a - b);
+  { const svg = $('gr-map'), s = 32, g = 3;
+    for (let c = 0; c < COLS * ROWS; c++) {
+      const x = 2 + (c % COLS) * (s + g), y = 3 + Math.floor(c / COLS) * (s + g), list = SHOPS[c];
+      sv('rect', { x, y, width: s, height: s, rx: 4, class: list ? 'st-full' : 'st-empty' }, svg);
+      if (list) {
+        sv('text', { x: x + 4, y: y + 12, class: 'st-grp', style: 'font-size:10.5px' }, svg, c);
+        const tag = list.length > 1 ? `${list[0]}~${list[list.length - 1]}` : list[0];
+        sv('text', { x: x + s - 3, y: y + s - 4, class: 'st-num', 'text-anchor': 'end', style: 'font-size:10.5px' }, svg, tag);
+      } else {
+        sv('text', { x: x + s / 2, y: y + s / 2 + 4, class: 'st-dim', 'text-anchor': 'middle' }, svg, c);
+      }
+    } }
+  const drawShops = (svg, y) => {
+    sv('text', { x: 0, y, class: 'st-txt' }, svg, '가게 저장: 같은 칸 가게끼리 나란히');
+    let x = 0;
+    const bw = 21, bh = 24, gap = 2, gGap = 10;
+    keys.forEach(k => {
+      const list = SHOPS[k], x0 = x;
+      list.forEach(ch => {
+        sv('rect', { x, y: y + 8, width: bw, height: bh, rx: 3, class: 'st-pt' }, svg);
+        sv('text', { x: x + bw / 2, y: y + 24, class: 'st-pt-t', 'text-anchor': 'middle' }, svg, ch);
+        x += bw + gap;
+      });
+      const x1 = x - gap;
+      sv('line', { x1: x0 + 2, x2: x1 - 2, y1: y + 36, y2: y + 36, stroke: 'var(--green-dark)', 'stroke-width': 1.4 }, svg);
+      sv('text', { x: (x0 + x1) / 2, y: y + 48, class: 'st-grp', 'text-anchor': 'middle' }, svg, `${k}번`);
+      x = x1 + gGap;
+    });
+  };
+  { const svg = $('gr-ga');
+    sv('text', { x: 0, y: 14, class: 'st-txt' }, svg, '칸 목차: 빈 칸 포함 32칸 전부 저장');
+    for (let c = 0; c < 32; c++) {
+      const cx = (c % 16) * 22.8, cy = 22 + Math.floor(c / 16) * 27, occ = !!SHOPS[c];
+      sv('rect', { x: cx, y: cy, width: 20, height: 23, rx: 3, class: occ ? 'st-full' : 'st-empty' }, svg);
+      sv('text', { x: cx + 10, y: cy + 15.5, class: occ ? 'st-num' : 'st-dim', 'text-anchor': 'middle', style: occ ? 'font-size:11px' : 'font-size:9.5px' }, svg, c);
+    }
+    drawShops(svg, 98); }
+  { const svg = $('gr-z');
+    sv('text', { x: 0, y: 14, class: 'st-txt' }, svg, '칸 목차: 가게 있는 5칸만 번호순 저장');
+    keys.forEach((k, i) => {
+      const cx = i * 40, cy = 24;
+      sv('rect', { x: cx, y: cy, width: 34, height: 26, rx: 4, class: 'st-full' }, svg);
+      sv('text', { x: cx + 17, y: cy + 17.5, class: 'st-num', 'text-anchor': 'middle', style: 'font-size:13px' }, svg, k);
+    });
+    sv('text', { x: 204, y: 41, class: 'st-grp', style: 'font-size:12.5px' }, svg, '← 빈 칸 27개 생략!');
+    sv('text', { x: 0, y: 69, class: 'st-sub' }, svg, '칸 번호로 바로 못 가고, 5칸 목차에서 이진 탐색으로 찾음');
+    drawShops(svg, 98); }
   // 17p 하단: 검색 시간 vs 메모리 사용량 이중 막대 그래프 (격자 2종, C++ / Python 토글)
   const CM = {
     cpp: {
