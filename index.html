@@ -639,7 +639,7 @@ button { font: inherit; color: inherit; touch-action: manipulation; }
 
 <section class="screen s-bigo" data-id="bigo" data-part="Python" aria-label="Big-O 정리">
   <div class="panel">
-    <h2 data-in="1">Big-O가 같으면 속도도 비슷할까?</h2>
+    <h2 data-in="1">Big-O만으로 실제 성능을 예측할 수 있을까?</h2>
     <table class="btab" data-in="2">
       <thead><tr><th>구조</th><th>묶음</th><th>평균 Big-O</th><th>특징</th></tr></thead>
       <tbody>
@@ -654,14 +654,14 @@ button { font: inherit; color: inherit; touch-action: manipulation; }
       <b>비교 기준: 1.5배 이내 차이는 "비슷"으로 본다</b>
       <p>실측 시간은 실행 환경에 따라 미세하게 흔들린다. 두 자료구조의 차이가 1.5배 미만이면 어느 쪽이 더 빠르다고 단정하지 않고, 1.5배 이상 벌어졌을 때만 의미 있는 차이로 해석한다.</p>
     </div>
-    <p class="note">N = 가게 수, c = 연 칸 수, m = 거리를 잰 후보 수. 같은 색 줄은 Big-O가 같다</p>
+    <p class="note">N = 가게 수, c = 연 칸 수, m = 거리를 잰 후보 수. 초록 두 줄은 Big-O와 노드 수까지 완전히 같다</p>
   </div>
 </section>
 
 <section class="screen s-conclusion" data-id="conclusion" data-part="Python" aria-label="결론 먼저">
   <div class="panel">
     <h2 data-in="1">결론 네 가지부터</h2>
-    <p class="lead" data-in="2">Big-O가 같아도 데이터의 특성, 구현 언어, 메모리 배치, 빈 칸 처리가 결과를 바꿨다.</p>
+    <p class="lead" data-in="2">Big-O만으로는 알 수 없었다. 데이터의 특성, 구현 언어, 메모리 배치, 빈 칸 처리가 성능을 갈랐다.</p>
     <div class="tiles" data-tiles="all"></div>
     <p class="note">측정 6,344건 모두 정답 검증 통과, 핵심 수치는 CPU 코어 고정 10회 중앙값</p>
   </div>
