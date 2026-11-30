@@ -313,8 +313,9 @@ button { font: inherit; color: inherit; touch-action: manipulation; }
 
 /* ---------- Q&A ---------- */
 .s-qa { --pw: 760px; }
-.qa-list { display: grid; gap: 4px; }
-.qa-list button { all: unset; cursor: pointer; display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 4px 8px; border-radius: 10px; font-size: 18px; font-weight: 700; transition: background-color .18s var(--ease); }
+.qa-list { display: grid; gap: 3px; }
+.qa-list button { all: unset; cursor: pointer; display: grid; grid-template-columns: 30px minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 3px 10px; border-radius: 9px; font-size: 17px; font-weight: 700; transition: background-color .18s var(--ease); }
+.qa-list .pin { width: 22px; height: 26px; }
 .qa-list button:nth-child(odd) { background: var(--surface); }
 .qa-list button:hover { background: var(--green-soft); }
 .qa-list button:focus-visible { outline: 3px solid var(--green); }
@@ -744,7 +745,7 @@ button { font: inherit; color: inherit; touch-action: manipulation; }
     <h2 data-in="1">결론 3. 노드를 모아 두느냐 흩어 두느냐가 속도를 가른다</h2>
     <p class="lead" data-in="2">Python에서 격자와 비슷했던 <code>quadtree</code>가 C++에서는 어떻게 바뀔까?</p>
     <div class="tiles" data-tiles="2"></div>
-    <p class="note">결론 3 / 4 · 다음 화면에서 C++ 순위 반전과 캐시·L3·리프 실험을 확인한다</p>
+    <p class="note">결론 3 / 4 · 다음 화면에서 C++ 순위 반전과 캐시·L3 경계 실험을 확인한다</p>
   </div>
 </section>
 
@@ -795,23 +796,6 @@ button { font: inherit; color: inherit; touch-action: manipulation; }
     </div>
     <p class="note">C++, 코어 고정 10회 중앙값. 중간 N 5개(20만~85만) 추가 측정. 점선은 포인터 <code>quadtree</code> 전체가 그 캐시 크기가 되는 N (실측 메모리)</p>
   </div>
-</section>
-
-<section style="--pw:640px" class="screen s-leaf" data-id="leaf" data-part="C++" aria-label="리프 용량">
-  <div class="panel">
-    <h2 data-in="1">리프에 32개씩 묶으면 C++ 14배,<br>Python 7배 빨라졌다</h2>
-    <div data-in="2">
-      <div class="legend"><span><i class="sw s1"></i>C++ 포인터 <b>14배</b></span><span><i class="sw s2"></i>C++ 풀 <b>8.5배</b></span><span><i class="sw s3"></i>Python <b>7배</b></span></div>
-      <svg id="leaf-svg" viewBox="0 0 576 260" role="img" aria-label="리프 용량 1, 4, 8, 16, 32, 64에서 리프 1 대비 검색 시간. 세 구현 모두 32 부근에서 바닥"></svg>
-    </div>
-    <div class="row2" data-in="3">
-      <div><h3 style="font-size:19px">14배와 8.5배의 차이가 바로 캐시 효과</h3><p style="font-size:17px">노드가 줄면 흩어진 노드의 캐시 미스도 줄어든다.</p></div>
-      <div><h3 style="font-size:19px">Python은 7배</h3><p style="font-size:17px">점 하나 확인하는 비용이 비싸서 덜 줄어든다.</p></div>
-    </div>
-    <p class="note">세로: 리프 1일 때 대비 검색 시간 (로그). 서울, 반경 1km, 5회 중앙값</p>
-  </div>
-  <div class="mapbar"><button class="fbtn" data-leaf="1">리프 1</button><button class="fbtn" data-leaf="32" aria-pressed="true">리프 32</button></div>
-  <p class="mapnote" id="lf-note"></p>
 </section>
 
 <section class="screen s-conclusion" data-id="b-cell" data-part="C++" aria-label="결론 4 안내">
@@ -879,6 +863,23 @@ button { font: inherit; color: inherit; touch-action: manipulation; }
 <!-- ================= Q&A (숨김) ================= -->
 <section class="screen s-qa" data-id="qa" data-part="Q&amp;A" data-hidden aria-label="Q&A 목록">
   <div class="panel"><h2>Q&amp;A</h2><div class="qa-list" id="qa-list"></div></div>
+</section>
+
+<section style="--pw:640px" class="screen s-leaf" data-id="leaf" data-part="Q&amp;A" data-hidden data-q="쿼드트리 리프 용량은 왜 32개로 정했나?" aria-label="리프 용량">
+  <div class="panel">
+    <h2 data-in="1">리프에 32개씩 묶으면 C++ 14배,<br>Python 7배 빨라졌다</h2>
+    <div data-in="2">
+      <div class="legend"><span><i class="sw s1"></i>C++ 포인터 <b>14배</b></span><span><i class="sw s2"></i>C++ 풀 <b>8.5배</b></span><span><i class="sw s3"></i>Python <b>7배</b></span></div>
+      <svg id="leaf-svg" viewBox="0 0 576 260" role="img" aria-label="리프 용량 1, 4, 8, 16, 32, 64에서 리프 1 대비 검색 시간. 세 구현 모두 32 부근에서 바닥"></svg>
+    </div>
+    <div class="row2" data-in="3">
+      <div><h3 style="font-size:19px">14배와 8.5배의 차이가 바로 캐시 효과</h3><p style="font-size:17px">노드가 줄면 흩어진 노드의 캐시 미스도 줄어든다.</p></div>
+      <div><h3 style="font-size:19px">Python은 7배</h3><p style="font-size:17px">점 하나 확인하는 비용이 비싸서 덜 줄어든다.</p></div>
+    </div>
+    <p class="note">세로: 리프 1일 때 대비 검색 시간 (로그). 서울, 반경 1km, 5회 중앙값</p>
+  </div>
+  <div class="mapbar"><button class="fbtn" data-leaf="1">리프 1</button><button class="fbtn" data-leaf="32" aria-pressed="true">리프 32</button></div>
+  <p class="mapnote" id="lf-note"></p>
 </section>
 
 <section class="screen s-qa-method" data-id="qa-method" data-part="Q&amp;A" data-hidden data-q="측정은 어떻게 했나?" aria-label="측정 방법">
