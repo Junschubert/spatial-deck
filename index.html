@@ -470,25 +470,22 @@ button { font: inherit; color: inherit; touch-action: manipulation; }
 .rf-h .seg { box-shadow: none; outline: 1px solid var(--surface-2); margin-left: 0; }
 .rf-h .seg .fbtn { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; height: 38px; padding: 0 14px; font-size: 14.5px; }
 .rf-stage { position: relative; height: 228px; margin-top: 8px; }
-.rf-row { position: absolute; left: 0; right: 0; top: 0; height: 42px; display: grid; grid-template-columns: 62px 152px minmax(0, 1fr) 86px 190px; align-items: center; gap: 12px; transition: transform .65s var(--ease), opacity .45s var(--ease); }
-.rf-rk { font-size: 14px; font-weight: 800; color: var(--muted); text-align: center; background: var(--surface); border-radius: 6px; padding: 5px 0; }
-.rf-row.hi .rf-rk { background: var(--green); color: var(--on-green); }
-.rf-row.pri .rf-rk { background: var(--green-soft); color: var(--green-dark); }
-.rf-row.dk .rf-rk { background: var(--tint-1); color: var(--on-dark); }
-.rf-row.sub .rf-rk { background: #f6f7f9; color: #9aa0a8; font-weight: 600; }
-.rf-row .lab { font-size: 18px; font-weight: 700; white-space: nowrap; }
-.rf-row.sub .lab { color: #8c929b; font-weight: 500; }
+.rf-row { position: absolute; left: 0; right: 0; top: 0; height: 42px; display: grid; grid-template-columns: 156px minmax(0, 1fr) 92px 210px; align-items: center; gap: 14px; transition: transform .65s var(--ease), opacity .45s var(--ease); }
+.rf-row .lab { font-size: 18.5px; font-weight: 700; white-space: nowrap; }
 .rf-row .track { height: 32px; background: var(--surface); border-radius: 6px; position: relative; overflow: hidden; }
-.rf-row .fill { position: absolute; left: 0; top: 0; bottom: 0; background: var(--tint-4); border-radius: 6px; transform-origin: left; transition: width .65s var(--ease); }
+.rf-row .fill { position: absolute; left: 0; top: 0; bottom: 0; background: var(--green); border-radius: 6px; transform-origin: left; transition: width .65s var(--ease), background-color .45s var(--ease); }
 .rf-row.hi .fill, .rf-row.pri .fill { background: var(--green); }
 .rf-row.dk .fill { background: var(--tint-1); }
-.rf-row.sub .fill { background: #dfe4e8; }
-.rf-row .val { font-size: 19px; font-weight: 800; text-align: right; }
-.rf-row.sub .val { color: #8c929b; font-weight: 600; }
-.rf-badge { font-size: 14px; font-weight: 700; color: var(--muted); white-space: nowrap; }
+.rf-row .val { font-size: 19.5px; font-weight: 800; text-align: right; }
+.rf-badge { font-size: 14.5px; font-weight: 700; color: var(--muted); white-space: nowrap; }
 .rf-row.hi .rf-badge { color: var(--green-dark); }
 .rf-row.dk .rf-badge { color: var(--warn); }
 .rf-row.off { opacity: 0; pointer-events: none; }
+
+/* 4p 1.5x judgment rule box */
+.rule-box { background: var(--green-soft); border-left: 4px solid var(--green); border-radius: 10px; padding: 14px 20px; display: grid; gap: 4px; }
+.rule-box b { font-size: 18px; color: var(--green-dark); }
+.rule-box p { font-size: 16.5px; color: var(--ink); line-height: 1.45; }
 
 /* chart primary/secondary legend pill */
 .ch-key { display: inline-flex; gap: 14px; align-items: center; font-size: 13.5px; font-weight: 600; color: var(--muted); }
@@ -571,8 +568,8 @@ button { font: inherit; color: inherit; touch-action: manipulation; }
     <p class="sub" data-in="2">같은 ADT라도 데이터의 모양, 메모리 배치, 언어가 성능을 가른다</p>
     <div class="places" data-in="3">
       <div class="place"><svg class="pin"><use href="#i-pin"/></svg><div><p class="t">전국 영업 중인 가게</p><p class="s">음식점·카페·제과점·미용업 (행안부, 2026.11 기준)</p></div><p class="v">1,049,316곳</p></div>
-      <div class="place"><svg class="pin"><use href="#i-pin"/></svg><div><p class="t">자료구조</p><p class="s">배열 1, 격자 2, 트리 2 (전체 8개 구현 중)</p></div><p class="v">핵심 5개</p></div>
-      <div class="place"><svg class="pin"><use href="#i-pin"/></svg><div><p class="t">언어</p><p class="s">C++ 5개, Python 4개 중심 (전체 8·7개 구현)</p></div><p class="v">Python, C++</p></div>
+      <div class="place"><svg class="pin"><use href="#i-pin"/></svg><div><p class="t">자료구조</p><p class="s">배열 1, 격자 2, 트리 2</p></div><p class="v">5개</p></div>
+      <div class="place"><svg class="pin"><use href="#i-pin"/></svg><div><p class="t">언어</p><p class="s">동일한 ADT를 두 언어로 직접 구현</p></div><p class="v">Python, C++</p></div>
     </div>
     <div class="team" data-in="4">
       <p class="who"><b>Python</b>신준수, 유다은</p>
@@ -648,6 +645,10 @@ button { font: inherit; color: inherit; touch-action: manipulation; }
         <tr class="g1"><td><code>quadtree_pool</code></td><td>트리</td><td>O(log N + m)</td><td>같은 트리를 배열에 모음</td></tr>
       </tbody>
     </table>
+    <div class="rule-box" data-in="3">
+      <b>비교 기준: 1.5배 이내 차이는 "비슷"으로 본다</b>
+      <p>실측 시간은 실행 환경에 따라 미세하게 흔들린다. 두 자료구조의 차이가 1.5배 미만이면 어느 쪽이 더 빠르다고 단정하지 않고, 1.5배 이상 벌어졌을 때만 의미 있는 차이로 해석한다.</p>
+    </div>
     <p class="note">N = 가게 수, c = 연 칸 수, m = 거리를 잰 후보 수. 같은 색 줄은 Big-O가 같다</p>
   </div>
 </section>
@@ -749,17 +750,18 @@ button { font: inherit; color: inherit; touch-action: manipulation; }
 
 <section class="screen s-rankflip" data-id="rankflip" data-part="C++" aria-label="순위 반전">
   <div class="panel">
-    <h2 id="rf-h2" data-in="1">C++에서는 <code>quadtree</code>만 격자보다 2.3배 느려졌다</h2>
+    <h2 id="rf-h2" data-in="1">Python에서는 세 구조가 비슷했다</h2>
     <div class="rf-h" data-in="2">
-      <h3 style="font-size:18px">C++ 핵심 구현 속도, N=100만, 반경 1km (µs, 짧을수록 빠름)</h3>
-      <div class="seg" role="group" aria-label="quadtree_pool 비교">
-        <button class="fbtn" id="rf-before" aria-pressed="true">기본 3개</button>
-        <button class="fbtn" id="rf-after" aria-pressed="false"><code>quadtree_pool</code> 적용 ▶</button>
+      <h3 id="rf-sub" style="font-size:18px">Python 핵심 3종, N=100만, 반경 1km (µs, 짧을수록 빠름)</h3>
+      <div class="seg" role="group" aria-label="Python · C++ · quadtree_pool 단계 비교">
+        <button class="fbtn" id="rf-py" aria-pressed="true">① Python</button>
+        <button class="fbtn" id="rf-cpp" aria-pressed="false">② C++ ▶</button>
+        <button class="fbtn" id="rf-pool" aria-pressed="false">③ + <code>quadtree_pool</code> ▶</button>
       </div>
     </div>
     <div class="rf-stage" id="rf-stage" data-in="2"></div>
-    <p class="lead" id="rf-lead" data-in="3">Python에서는 격자와 비슷했던 <code>quadtree</code>가 왜 C++에서만 2.3배 느렸을까?</p>
-    <p class="note">코어 고정 10회 중앙값 (선두권 4.8~7.1µs는 1.5배 이내로 비슷). <code>linear</code> 499µs</p>
+    <p class="lead" id="rf-lead" data-in="3">Python에서는 세 구조가 1.2배 안팎으로 비슷했다. 같은 구조를 C++로 옮기면 어떻게 될까?</p>
+    <p class="note" id="rf-note">코어 고정 10회 중앙값 (막대는 각 언어 내 상대 길이). 1.5배 이내는 비슷</p>
   </div>
 </section>
 
@@ -1895,56 +1897,96 @@ function cellmapScreen() {
   }
 }
 
-// ---------- 순위 반전 (12p): C++ 핵심 3→4개 속도 비교 + quadtree_pool 적용 모션 ----------
+// ---------- 순위 반전 (12p): Python → C++ → + quadtree_pool 3단계 애니메이션 ----------
 function rankFlip() {
   const host = $('rf-stage'); if (!host) return;
-  const MAX = 13.3, ROW_H = 56;
-  const ITEMS = [
-    { id: 'quadtree_pool', label: 'quadtree_pool', us: 4.8, cls: 'hi', tier: '선두권', note: '13.3 → 4.8µs (2.8배 단축!)' },
-    { id: 'grid_array', label: 'grid_array', us: 5.7, cls: 'pri', tier: '선두권', note: '' },
-    { id: 'zorder', label: 'zorder', us: 7.1, cls: 'pri', tier: '선두권', note: '' },
-    { id: 'quadtree', label: 'quadtree', us: 13.3, cls: 'dk', tier: '뒤처짐', note: 'grid_array보다 2.3배 느림' },
-  ];
-  const els = new Map(), widths = new Map();
-  ITEMS.forEach(it => {
-    const w = `${(it.us / MAX * 100).toFixed(1)}%`;
-    widths.set(it.id, w);
+  const ROW_H = 56, PY_MAX = 560, CPP_MAX = 13.3;
+  const IDS = ['quadtree_pool', 'quadtree', 'grid_array', 'zorder'];
+  const els = new Map();
+  IDS.forEach(id => {
     const row = document.createElement('div');
-    row.className = 'rf-row' + (it.cls ? ' ' + it.cls : '');
-    row.innerHTML = `<span class="rf-rk">${it.tier}</span><span class="lab"><code>${it.label}</code></span><span class="track"><span class="fill" style="width:${it.id === 'quadtree_pool' ? '0%' : w}"></span></span><span class="val">${it.us.toFixed(1)}µs</span><span class="rf-badge">${it.note}</span>`;
+    row.className = 'rf-row pri';
+    row.innerHTML = `<span class="lab"><code>${id}</code></span><span class="track"><span class="fill" style="width:0%"></span></span><span class="val"></span><span class="rf-badge"></span>`;
     host.appendChild(row);
-    els.set(it.id, row);
+    els.set(id, row);
   });
-  function render(withPool) {
-    $('rf-before').setAttribute('aria-pressed', String(!withPool));
-    $('rf-after').setAttribute('aria-pressed', String(withPool));
-    $('rf-h2').innerHTML = withPool
-      ? '노드를 배열에 모은 <code>quadtree_pool</code>은 2.8배 빨라져 선두권에 합류했다'
-      : 'C++에서는 <code>quadtree</code>만 격자보다 2.3배 느려졌다';
-    $('rf-lead').innerHTML = withPool
-      ? '알고리즘·노드 수·Big-O는 그대로인데, 배열에 모으기만 해도 2.8배 빨라져 격자와 대등해졌다. 왜 그럴까?'
-      : 'Python에서는 격자와 비슷했던 <code>quadtree</code>가 왜 C++에서만 2.3배 느렸을까?';
-    const order = withPool
-      ? ['quadtree_pool', 'grid_array', 'zorder', 'quadtree']
-      : ['grid_array', 'zorder', 'quadtree'];
-    order.forEach((id, idx) => {
-      const el = els.get(id);
-      el.classList.remove('off');
+  const STATES = {
+    py: {
+      h2: 'Python에서는 세 구조가 비슷했다',
+      sub: 'Python 핵심 3종, N=100만, 반경 1km (µs, 짧을수록 빠름)',
+      lead: 'Python에서는 <code>quadtree</code>·<code>grid_array</code>·<code>zorder</code>가 1.2배 안팎으로 비슷했다. C++로 옮기면 어떻게 될까?',
+      note: '코어 고정 10회 중앙값 (Python linear 약 59ms). 막대는 각 언어 내 상대 길이, 1.5배 이내는 비슷',
+      order: ['quadtree', 'grid_array', 'zorder'],
+      vals: {
+        quadtree: { w: (404 / PY_MAX * 100), txt: '404µs', cls: 'pri', badge: '세 구조 1.2배 이내로 비슷' },
+        grid_array: { w: (476 / PY_MAX * 100), txt: '476µs', cls: 'pri', badge: '' },
+        zorder: { w: (502 / PY_MAX * 100), txt: '502µs', cls: 'pri', badge: '' },
+      },
+      pool: false,
+    },
+    cpp: {
+      h2: 'C++에서는 <code>quadtree</code>만 격자보다 2.3배 느려졌다',
+      sub: 'C++ 핵심 3종, N=100만, 반경 1km (µs, 짧을수록 빠름)',
+      lead: 'Python에서는 격자와 비슷했던 <code>quadtree</code>가 왜 C++에서만 2.3배 느려졌을까?',
+      note: '코어 고정 10회 중앙값 (C++ linear 499µs). grid_array·zorder는 1.25배로 비슷, quadtree만 2.3배 차이',
+      order: ['grid_array', 'zorder', 'quadtree'],
+      vals: {
+        grid_array: { w: (5.7 / CPP_MAX * 100), txt: '5.7µs', cls: 'pri', badge: '' },
+        zorder: { w: (7.1 / CPP_MAX * 100), txt: '7.1µs', cls: 'pri', badge: '' },
+        quadtree: { w: 100, txt: '13.3µs', cls: 'dk', badge: 'grid_array보다 2.3배 느림' },
+      },
+      pool: false,
+    },
+    pool: {
+      h2: '노드를 배열에 모은 <code>quadtree_pool</code>은 2.8배 빨라져 격자와 대등해졌다',
+      sub: 'C++ 핵심 4종, N=100만, 반경 1km (µs, 짧을수록 빠름)',
+      lead: '알고리즘·노드 수·Big-O는 그대로인데, 배열에 모으기만 해도 2.8배 빨라졌다. 왜 그럴까?',
+      note: '코어 고정 10회 중앙값 (C++ linear 499µs). quadtree_pool·grid_array·zorder는 1.5배 이내로 비슷',
+      order: ['quadtree_pool', 'grid_array', 'zorder', 'quadtree'],
+      vals: {
+        quadtree_pool: { w: (4.8 / CPP_MAX * 100), txt: '4.8µs', cls: 'hi', badge: '13.3 → 4.8µs (2.8배 단축!)' },
+        grid_array: { w: (5.7 / CPP_MAX * 100), txt: '5.7µs', cls: 'pri', badge: '' },
+        zorder: { w: (7.1 / CPP_MAX * 100), txt: '7.1µs', cls: 'pri', badge: '' },
+        quadtree: { w: 100, txt: '13.3µs', cls: 'dk', badge: 'grid_array보다 2.3배 느림' },
+      },
+      pool: true,
+    },
+  };
+  let cur = null;
+  function render(mode) {
+    const prev = cur; cur = mode;
+    const S = STATES[mode];
+    $('rf-py').setAttribute('aria-pressed', String(mode === 'py'));
+    $('rf-cpp').setAttribute('aria-pressed', String(mode === 'cpp'));
+    $('rf-pool').setAttribute('aria-pressed', String(mode === 'pool'));
+    $('rf-h2').innerHTML = S.h2;
+    $('rf-sub').textContent = S.sub;
+    $('rf-lead').innerHTML = S.lead;
+    $('rf-note').textContent = S.note;
+    S.order.forEach((id, idx) => {
+      const el = els.get(id), v = S.vals[id], fill = el.querySelector('.fill');
+      el.className = 'rf-row ' + v.cls;
       el.style.transform = `translateY(${idx * ROW_H}px)`;
+      el.querySelector('.val').textContent = v.txt;
+      el.querySelector('.rf-badge').textContent = v.badge;
+      if (id === 'quadtree_pool' && prev !== 'pool') {
+        fill.style.width = '0%';
+        requestAnimationFrame(() => requestAnimationFrame(() => { fill.style.width = `${v.w.toFixed(1)}%`; }));
+      } else {
+        fill.style.width = `${v.w.toFixed(1)}%`;
+      }
     });
-    const p = els.get('quadtree_pool'), pf = p.querySelector('.fill');
-    if (withPool) {
-      pf.style.width = '0%';
-      requestAnimationFrame(() => requestAnimationFrame(() => { pf.style.width = widths.get('quadtree_pool'); }));
-    } else {
-      p.classList.add('off');
+    if (!S.pool) {
+      const p = els.get('quadtree_pool');
+      p.className = 'rf-row hi off';
       p.style.transform = `translateY(${2 * ROW_H}px)`;
-      pf.style.width = '0%';
+      p.querySelector('.fill').style.width = '0%';
     }
   }
-  $('rf-before').onclick = () => render(false);
-  $('rf-after').onclick = () => render(true);
-  render(false);
+  $('rf-py').onclick = () => render('py');
+  $('rf-cpp').onclick = () => render('cpp');
+  $('rf-pool').onclick = () => render('pool');
+  render('py');
 }
 
 // ---------- 언어 배율 막대 (10p: 핵심 4종) ----------
