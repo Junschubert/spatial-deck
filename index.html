@@ -181,16 +181,19 @@ button { font: inherit; color: inherit; touch-action: manipulation; }
 .counters div:nth-child(1) span, .counters div:nth-child(2) span { color: var(--muted); }
 .s-structs canvas { display: block; border-radius: 8px; }
 
-/* ---------- conclusion ---------- */
+/* ---------- conclusion & chapter bridges ---------- */
 .s-conclusion { --pw: 880px; }
-.tiles { display: grid; grid-template-columns: minmax(0, 1.2fr) repeat(3, minmax(0, 1fr)); gap: 12px; flex: 1; min-height: 0; }
-.tile { border-radius: 16px; padding: 24px; display: flex; flex-direction: column; background: var(--surface); }
+.tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; flex: 1; min-height: 0; }
+.tile { border-radius: 16px; padding: 22px; display: flex; flex-direction: column; background: var(--surface); transition: opacity .35s var(--ease), background-color .35s var(--ease); }
 .tile.t1 { background: var(--green); color: var(--on-green); }
-.tile .fig { font-size: 64px; font-weight: 800; letter-spacing: -0.04em; line-height: 1; }
-.tile:not(.t1) .fig { font-size: 36px; }
-.tile .fig { overflow-wrap: break-word; }
-.tile .k { margin-top: auto; font-size: 20px; font-weight: 700; line-height: 1.35; }
-.tile .k span { display: block; font-weight: 400; font-size: 16px; margin-top: 8px; }
+.tile.dim { opacity: 0.36; }
+.tile-num { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 999px; background: var(--green); color: var(--on-green); font-size: 14px; font-weight: 800; margin-bottom: 14px; }
+.tile.t1 .tile-num { background: var(--on-green); color: var(--green); }
+.tile.dim .tile-num { background: var(--surface-2); color: var(--muted); }
+.tile .fig { font-size: 38px; font-weight: 800; letter-spacing: -0.04em; line-height: 1.08; overflow-wrap: break-word; }
+.tile.t1 .fig { font-size: 40px; }
+.tile .k { margin-top: auto; font-size: 19px; font-weight: 700; line-height: 1.35; }
+.tile .k span { display: block; font-weight: 400; font-size: 15.5px; margin-top: 8px; color: var(--muted); }
 .tile.t1 .k span { color: var(--on-green); }
 
 /* ---------- bars ---------- */
@@ -403,7 +406,6 @@ button { font: inherit; color: inherit; touch-action: manipulation; }
 .row3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
 .row3 .fact { font-size: 16px; }
 .s-recommend .closing { margin-bottom: 56px; }
-.tile.t1 .fig { font-size: 48px; }
 .mem .cell:not(.ptr):not(.obj) { min-width: 40px; text-align: center; font-size: 16px; }
 .dist .bar { grid-template-columns: 128px minmax(0, 1fr) 140px; }
 
@@ -496,27 +498,39 @@ button { font: inherit; color: inherit; touch-action: manipulation; }
 .ch-key .ck-sub { background: #dfe4e8; }
 .ch-head { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 10px; }
 
-/* pyresult (6p) full speed bars */
-.s-pyresult .panel { gap: 16px; }
-.s-pyresult .bars { gap: 10px; }
-.s-pyresult .bar { grid-template-columns: 140px minmax(0, 1fr) 128px; }
-.s-pyresult .bar .track { height: 28px; }
+/* pyresult (6p) full speed bars + similarity reasons */
+.s-pyresult .panel { gap: 12px; padding-top: 24px; padding-bottom: 24px; }
+.s-pyresult .ch-head { margin-bottom: 8px; }
+.s-pyresult .bars { gap: 7px; }
+.s-pyresult .bar { grid-template-columns: 140px minmax(0, 1fr) 126px; }
+.s-pyresult .bar .track { height: 24px; }
+.s-pyresult .bar .val { font-size: 18px; }
+.py-why { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.py-why .fact { padding: 13px 18px; font-size: 15.5px; line-height: 1.45; }
+.py-why .fact b { display: block; font-size: 16.5px; margin-bottom: 4px; color: var(--ink); }
 
-/* realdata (7p) compact layout to prevent bottom .note clipping */
-.s-realdata .panel { padding: 14px 28px 16px; gap: 10px; }
-.s-realdata h2 { font-size: 29px; }
-.s-realdata .fact { padding: 11px 16px; }
-.s-realdata .fact .ft { font-size: 17px; margin-bottom: 5px; }
-.s-realdata .fact .ft b { width: 22px; height: 22px; font-size: 13px; }
-.s-realdata .fact p { font-size: 15.5px; line-height: 1.4; }
-.s-realdata .fact p.lbl { font-size: 13.5px; line-height: 1.35; margin-bottom: 6px; color: var(--muted); }
-.s-realdata .dist { gap: 5px; }
-.s-realdata .dist .bar { grid-template-columns: 122px minmax(0, 1fr) 130px; gap: 10px; }
-.s-realdata .dist .lab { font-size: 14.5px; }
-.s-realdata .dist .lab small { font-size: 12px; }
-.s-realdata .dist .track { height: 22px; }
-.s-realdata .dist .val { font-size: 14.5px; }
-.s-realdata .note { font-size: 13.5px; line-height: 1.38; }
+/* realdata (7p) readable fonts + Python/C++ toggle, zero .note clipping */
+.s-realdata .panel { padding: 16px 28px 18px; gap: 11px; }
+.s-realdata h2 { font-size: 32px; }
+.s-realdata .fact { padding: 13px 18px; }
+.s-realdata .fact .ft { font-size: 18.5px; margin-bottom: 6px; }
+.s-realdata .fact .ft b { width: 24px; height: 24px; font-size: 14px; }
+.s-realdata .rd-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
+.s-realdata .rd-head .ft { margin-bottom: 0; }
+.s-realdata .rd-head .seg { box-shadow: none; outline: 1px solid var(--surface-2); margin-left: 0; flex: none; }
+.s-realdata .rd-head .seg .fbtn { height: 28px; min-width: 48px; padding: 0 9px; font-size: 12.5px; border-radius: 0; }
+.s-realdata .rd-head .seg .fbtn:first-child { border-radius: 6px 0 0 6px; }
+.s-realdata .rd-head .seg .fbtn:last-child { border-radius: 0 6px 6px 0; }
+.s-realdata .fact p { font-size: 16.5px; line-height: 1.44; }
+.s-realdata .fact p.lbl { font-size: 14.5px; line-height: 1.38; margin-bottom: 8px; color: var(--muted); }
+.s-realdata .dist { gap: 7px; }
+.s-realdata .dist .bar { grid-template-columns: 124px minmax(0, 1fr) 138px; gap: 10px; }
+.s-realdata .dist .lab { font-size: 15.5px; }
+.s-realdata .dist .lab small { font-size: 12.5px; }
+.s-realdata .dist .track { height: 24px; }
+.s-realdata .dist .fill { transition: width .55s var(--ease); }
+.s-realdata .dist .val { font-size: 15.5px; }
+.s-realdata .note { font-size: 14.5px; line-height: 1.4; }
 
 /* compact cellmap + dual bar charts (13p) */
 .s-cellmap .panel { gap: 10px; padding-top: 22px; padding-bottom: 22px; }
@@ -644,13 +658,8 @@ button { font: inherit; color: inherit; touch-action: manipulation; }
 <section class="screen s-conclusion" data-id="conclusion" data-part="Python" aria-label="결론 먼저">
   <div class="panel">
     <h2 data-in="1">결론 네 가지부터</h2>
-    <p class="lead" data-in="2">Big-O가 같아도 노드를 놓는 자리, 빈 칸 저장, 데이터의 특성, 언어가 결과를 바꿨다.</p>
-    <div class="tiles">
-      <div class="tile t1" data-in="2"><span class="fig">2.3~2.8배</span><p class="k">노드를 모아 두느냐 흩어 두느냐가 속도를 가른다<span>C++에서 노드가 흩어진 <code>quadtree</code>는 <code>grid_array</code>, <code>quadtree_pool</code>보다 2.3~2.8배 느렸다.</span></p></div>
-      <div class="tile" data-in="3"><span class="fig">1/33</span><p class="k">빈 칸 처리 방식이 메모리를 좌우한다<span>가게가 없는 칸을 버리면 메모리가 C++ 1/8, Python 1/33로 줄어든다.</span></p></div>
-      <div class="tile" data-in="4"><span class="fig">5.9배 → 비슷</span><p class="k">데이터의 특성이 순위를 바꾼다<span>균등 난수에서 5.9배 빨랐던 격자가 실제 서울에서는 쿼드트리와 성능이 비슷해졌다.</span></p></div>
-      <div class="tile" data-in="5"><span class="fig">27~135배</span><p class="k">구현 언어가 기본 속도를 가른다<span>같은 구조를 Python으로 짜면 C++보다 27~135배 느렸다.</span></p></div>
-    </div>
+    <p class="lead" data-in="2">Big-O가 같아도 데이터의 특성, 구현 언어, 메모리 배치, 빈 칸 처리가 결과를 바꿨다.</p>
+    <div class="tiles" data-tiles="all"></div>
     <p class="note">측정 6,344건 모두 정답 검증 통과, 핵심 수치는 CPU 코어 고정 10회 중앙값</p>
   </div>
 </section>
@@ -660,7 +669,7 @@ button { font: inherit; color: inherit; touch-action: manipulation; }
     <h2 data-in="1">Python에서는 예상대로 <code>quadtree</code>가 가장 빨랐다</h2>
     <div data-in="2">
       <div class="ch-head">
-        <h3 style="font-size:18px">Python 전체 구현 속도, N=100만, 반경 1km (µs, 짧을수록 빠름)</h3>
+        <h3 style="font-size:17px">Python 전체 구현 속도, N=100만, 반경 1km (µs, 짧을수록 빠름)</h3>
         <span class="ch-key"><span><i class="ck-pri"></i>주요 자료구조</span><span><i class="ck-sub"></i>기타</span></span>
       </div>
       <div class="bars">
@@ -673,23 +682,55 @@ button { font: inherit; color: inherit; touch-action: manipulation; }
         <div class="bar dk broken"><span class="lab"><code>linear</code></span><span class="track"><span class="fill" style="width:100%"></span><span class="brk" aria-hidden="true"></span></span><span class="val">59,068µs</span></div>
       </div>
     </div>
-    <p class="lead" data-in="3">예상대로 <code>quadtree</code>가 1위였고, <code>grid_array</code>·<code>zorder</code>도 1.2배 안팎으로 비슷했다. 공간 인덱스는 <code>linear</code>보다 약 100~146배 빨랐다.</p>
+    <p class="lead" data-in="3">예상대로 <code>quadtree</code>가 1위였고, <code>grid_array</code>·<code>zorder</code>도 1.2배 안팎으로 비슷했다.</p>
+    <div class="py-why" data-in="4">
+      <div class="fact"><b>① 왜 비슷할까? 후보 점 거리 계산이 대부분</b>반경 1km에 평균 935곳이 들어 있어, 세 구조 모두 후보 점 수백~수천 개의 <code>dx² + dy² ≤ r²</code>를 똑같이 계산한다.</div>
+      <div class="fact"><b>② Python에서는 메모리 배치 이점이 없다</b><code>list</code>도 내부가 포인터 배열이라 연속 배치(<code>grid_array</code>·<code>zorder</code>)의 캐시 이점이 없고, <code>zorder</code>는 이진 탐색만큼 소폭 느리다.</div>
+    </div>
     <p class="note">코어 고정 10회 중앙값. <code>linear</code>(약 59ms)는 축 생략 표시. <code>quadtree_pool</code>은 C++ 전용</p>
+  </div>
+</section>
+
+<section class="screen s-conclusion" data-id="b-data" data-part="Python" aria-label="결론 1 안내">
+  <div class="panel">
+    <h2 data-in="1">결론 1. 데이터의 특성이 순위를 바꾼다</h2>
+    <p class="lead" data-in="2">균등 분포와 실제 서울 데이터에서는 어떤 차이가 날까?</p>
+    <div class="tiles" data-tiles="0"></div>
+    <p class="note">결론 1 / 4 · 다음 화면에서 실제 서울 데이터와 균등 난수를 비교한다</p>
   </div>
 </section>
 
 <section class="screen s-realdata" data-id="realdata" data-part="Python" aria-label="실제 데이터">
   <div class="panel">
     <h2 data-in="1">실제 데이터에서만 드러난 두 가지</h2>
-    <div class="fact" data-in="2"><h3 class="ft"><b>1</b>가게가 몰리면 격자의 이점이 사라진다</h3><p class="lbl">점 5만 개 균등 분포 vs 실제 서울 (칸 1km)<br>격자(<code>grid_array</code>) ÷ <code>quadtree</code> 검색 시간 (짧을수록 격자가 빠름)</p><div class="bars dist" id="dist"></div></div>
+    <div class="fact" data-in="2">
+      <div class="rd-head">
+        <h3 class="ft"><b>1</b>가게가 몰리면 격자의 이점이 사라진다</h3>
+        <div class="seg" role="group" aria-label="언어 선택">
+          <button class="fbtn" data-dist="py" aria-pressed="true">Python</button>
+          <button class="fbtn" data-dist="cpp" aria-pressed="false">C++</button>
+        </div>
+      </div>
+      <p class="lbl">점 5만 개 균등 분포 vs 실제 서울 (칸 1km)<br>격자(<code>grid_array</code>) ÷ <code>quadtree</code> 검색 시간 (짧을수록 격자가 빠름)</p>
+      <div class="bars dist" id="dist"></div>
+    </div>
     <div class="fact" data-in="3"><h3 class="ft"><b>2</b>같은 건물의 가게는 좌표가 같다</h3><p>좌표가 겹치는 가게가 62.7만 곳(60%)이다. 한 점에 331곳이 몰린 곳은 4등분해도 나뉘지 않아, 최대 깊이 20에서 멈췄다 (강제 리프 644개, N=100만).</p></div>
-    <p class="note">C++, 반경 1km. 막대 = 격자 ÷ 쿼드트리 시간, 세로선(1)보다 짧으면 격자가 빠름. 1.5배 이내는 비슷</p>
+    <p class="note" id="rd-note"></p>
   </div>
   <div class="mapbar"><button class="fbtn" id="rd-real" aria-pressed="true">실제 데이터</button><button class="fbtn" id="rd-uni" aria-pressed="false">균등 난수로 바꾸기</button></div>
   <p class="mapnote">원이 클수록 한 좌표에 가게가 많이 몰려 있다. 주황은 32곳이 넘는 좌표다.</p>
 </section>
 
 <!-- ================= C++ ================= -->
+<section class="screen s-conclusion" data-id="b-lang" data-part="C++" aria-label="결론 2 안내">
+  <div class="panel">
+    <h2 data-in="1">결론 2. 구현 언어가 기본 속도를 가른다</h2>
+    <p class="lead" data-in="2">같은 자료구조를 C++로 옮기면 속도가 얼마나 달라질까?</p>
+    <div class="tiles" data-tiles="1"></div>
+    <p class="note">결론 2 / 4 · 다음 화면에서 Python과 C++의 검색·구축 배율을 비교한다</p>
+  </div>
+</section>
+
 <section class="screen s-ratio" data-id="ratio" data-part="C++" aria-label="C++은 빠르다">
   <div class="panel">
     <h2 data-in="1">C++은 Python보다 27~135배 빨랐다</h2>
@@ -701,6 +742,15 @@ button { font: inherit; color: inherit; touch-action: manipulation; }
       </div>
     </div>
     <p class="note">Python ÷ C++, N=10만, 반경 1km, 코어 고정 10회 중앙값. 격자와 트리끼리는 27~40배로 1.5배 이내</p>
+  </div>
+</section>
+
+<section class="screen s-conclusion" data-id="b-mem" data-part="C++" aria-label="결론 3 안내">
+  <div class="panel">
+    <h2 data-in="1">결론 3. 노드를 모아 두느냐 흩어 두느냐가 속도를 가른다</h2>
+    <p class="lead" data-in="2">Python에서 1위였던 <code>quadtree</code>가 C++에서는 어떻게 바뀔까?</p>
+    <div class="tiles" data-tiles="2"></div>
+    <p class="note">결론 3 / 4 · 다음 화면에서 C++ 순위 반전과 캐시·L3·리프 실험을 확인한다</p>
   </div>
 </section>
 
@@ -770,6 +820,15 @@ button { font: inherit; color: inherit; touch-action: manipulation; }
   </div>
   <div class="mapbar"><button class="fbtn" data-leaf="1">리프 1</button><button class="fbtn" data-leaf="32" aria-pressed="true">리프 32</button></div>
   <p class="mapnote" id="lf-note"></p>
+</section>
+
+<section class="screen s-conclusion" data-id="b-cell" data-part="C++" aria-label="결론 4 안내">
+  <div class="panel">
+    <h2 data-in="1">결론 4. 빈 칸 처리 방식이 메모리를 좌우한다</h2>
+    <p class="lead" data-in="2">격자에서 가게가 없는 빈 칸을 버리면 메모리와 속도는 어떻게 바뀔까?</p>
+    <div class="tiles" data-tiles="3"></div>
+    <p class="note">결론 4 / 4 · 다음 화면에서 격자 3종의 속도와 메모리 트레이드오프를 비교한다</p>
+  </div>
 </section>
 
 <section class="screen s-cellmap" data-id="cellmap" data-part="C++" aria-label="빈 칸 문제의 해답">
@@ -1733,10 +1792,60 @@ function zCurve() {
   draw(cells.find(c => c.x === 3 && c.y === 1));
 }
 
-// ---------- 실제 데이터: 분포별 격자 ÷ quadtree (C++, 반경 1km) ----------
+// ---------- 결론 4칸 + 중간 브리지 보드 (발표 순서: 데이터 → 언어 → 메모리 → 빈 칸) ----------
+function conclusionBoards() {
+  const ITEMS = [
+    { num: '1', fig: '2~5.9배<br>→ 비슷', head: '데이터의 특성이 순위를 바꾼다', desc: '균등 분포에서 격자가 2~5.9배 빨랐지만, 실제 서울에서는 쿼드트리와 비슷해졌다.' },
+    { num: '2', fig: '27~135배', head: '구현 언어가 기본 속도를 가른다', desc: '같은 구조를 Python으로 짜면 C++보다 27~135배 느렸다.' },
+    { num: '3', fig: '2.3~2.8배', head: '노드를 모아 두느냐 흩어 두느냐가 속도를 가른다', desc: 'C++에서 노드가 흩어진 <code>quadtree</code>는 <code>grid_array</code>, <code>quadtree_pool</code>보다 2.3~2.8배 느렸다.' },
+    { num: '4', fig: '1/8~1/33', head: '빈 칸 처리 방식이 메모리를 좌우한다', desc: '가게가 없는 칸을 버리면 메모리가 C++ 1/8, Python 1/33로 줄어든다.' },
+  ];
+  document.querySelectorAll('[data-tiles]').forEach(host => {
+    const active = host.dataset.tiles;
+    host.innerHTML = ITEMS.map((it, idx) => {
+      const cls = active === 'all' ? '' : (String(idx) === active ? ' t1' : ' dim');
+      return `<div class="tile${cls}" data-in="${idx + 2}"><span class="tile-num">${it.num}</span><span class="fig">${it.fig}</span><p class="k">${it.head}<span>${it.desc}</span></p></div>`;
+    }).join('');
+  });
+}
+
+// ---------- 실제 데이터: 분포별 격자 ÷ quadtree (Python 기본 / C++ 토글, 반경 1km) ----------
 function distBars() {
-  const rows = [['도 지역 넓이', '고르게, 결과 0.6곳', 0.17, '격자 5.9배 빠름'], ['경기 넓이', '고르게, 결과 9.9곳', 0.34, '격자 2.9배 빠름'], ['서울 넓이', '고르게, 결과 161곳', 0.98, '격자 1.02배, 비슷'], ['실제 서울', '몰려서, 결과 519곳', 1.11, '트리 1.11배, 비슷']], max = 1.6;
-  $('dist').innerHTML = rows.map(([a, b, v, verdict], i) => `<div class="bar${i === 3 ? ' hi' : ''}"><span class="lab">${a}<small>${b}</small></span><span class="track"><span class="fill" style="width:${(v / max * 100).toFixed(1)}%"></span><span class="ref" style="left:${(100 / max).toFixed(1)}%"></span></span><span class="val">${verdict}</span></div>`).join('');
+  const MAX = 1.6;
+  const DATA = {
+    py: {
+      note: 'Python, 반경 1km (C++도 5.9배 → 비슷으로 같은 경향). 세로선(1)보다 짧으면 격자가 빠름. 1.5배 이내는 비슷',
+      rows: [
+        ['도 지역 넓이', '고르게, 결과 0.6곳', 0.50, '격자 2.0배 빠름'],
+        ['경기 넓이', '고르게, 결과 9.9곳', 0.52, '격자 1.9배 빠름'],
+        ['서울 넓이', '고르게, 결과 161곳', 0.96, '격자 1.04배, 비슷'],
+        ['실제 서울', '몰려서, 결과 519곳', 1.15, '트리 1.15배, 비슷'],
+      ],
+    },
+    cpp: {
+      note: 'C++, 반경 1km (Python도 2.0배 → 비슷으로 같은 경향). 세로선(1)보다 짧으면 격자가 빠름. 1.5배 이내는 비슷',
+      rows: [
+        ['도 지역 넓이', '고르게, 결과 0.6곳', 0.17, '격자 5.9배 빠름'],
+        ['경기 넓이', '고르게, 결과 9.9곳', 0.34, '격자 2.9배 빠름'],
+        ['서울 넓이', '고르게, 결과 161곳', 0.98, '격자 1.02배, 비슷'],
+        ['실제 서울', '몰려서, 결과 519곳', 1.11, '트리 1.11배, 비슷'],
+      ],
+    },
+  };
+  const host = $('dist');
+  host.innerHTML = DATA.py.rows.map(([a, b], i) => `<div class="bar${i === 3 ? ' hi' : ''}" data-di="${i}"><span class="lab">${a}<small>${b}</small></span><span class="track"><span class="fill" style="width:0%"></span><span class="ref" style="left:${(100 / MAX).toFixed(1)}%"></span></span><span class="val"></span></div>`).join('');
+  function draw(lang) {
+    const d = DATA[lang];
+    document.querySelectorAll('[data-dist]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.dist === lang)));
+    if ($('rd-note')) $('rd-note').textContent = d.note;
+    d.rows.forEach(([, , v, verdict], i) => {
+      const row = host.querySelector(`[data-di="${i}"]`);
+      row.querySelector('.fill').style.width = `${(v / MAX * 100).toFixed(1)}%`;
+      row.querySelector('.val').textContent = verdict;
+    });
+  }
+  document.querySelectorAll('[data-dist]').forEach(b => b.onclick = () => draw(b.dataset.dist));
+  draw('py');
 }
 
 // ---------- 빈 칸: 같은 지도, 세 가지 저장 ----------
@@ -1894,7 +2003,7 @@ function rootCompare() {
 }
 
 // ---------- 화면 넘기기, 검색창, 구간 칩 ----------
-const SECTIONS = [['문제와 구조', 'problem'], ['Python 결과', 'pyresult'], ['C++ 결과', 'ratio'], ['결론', 'recommend'], ['Q&A', 'qa']];
+const SECTIONS = [['문제와 구조', 'problem'], ['Python 결과', 'pyresult'], ['C++ 결과', 'b-lang'], ['결론', 'recommend'], ['Q&A', 'qa']];
 function deck() {
   const screens = [...document.querySelectorAll('.screen')];
   const meta = screens.map(s => ({ id: s.dataset.id, hidden: s.hasAttribute('data-hidden'), part: s.dataset.part }));
@@ -1966,7 +2075,7 @@ function main() {
   MV = new MapView($('map'), makeProj(JSON.parse($('data-proj').textContent)), { bg: C['map-bg'] });
   MV.onClick = null;
   $('z-in').onclick = () => MV.zoomBy(1); $('z-out').onclick = () => MV.zoomBy(-1); $('z-home').onclick = () => applyMap(MV.current);
-  setupMaps(); structsScreen(); cacheScreen(); l3Chart(); leafChart(); distBars(); memLayout(); zCurve(); cellmapScreen(); rankFlip(); ratioBars(); rootCompare();
+  setupMaps(); structsScreen(); conclusionBoards(); cacheScreen(); l3Chart(); leafChart(); distBars(); memLayout(); zCurve(); cellmapScreen(); rankFlip(); ratioBars(); rootCompare();
   deck(); document.querySelector('.s-structs [data-r="1000"]').click(); fit(); addEventListener('resize', fit);
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', main); else main();
