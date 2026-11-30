@@ -487,11 +487,13 @@ button { font: inherit; color: inherit; touch-action: manipulation; }
   <div class="panel">
     <h2 data-in="1">반경 r 안의 가게 찾기는 후보를 줄이는 싸움이다</h2>
     <p class="lead" data-in="2">서버는 105만 개의 가게를 들고 있고,<br>사용자는 주변 수십~수백 개의 가게만 받는다.</p>
-    <div class="adt" data-in="3">
-      <h3 class="lbl">수도코드</h3>
-      <div class="pseudo" role="img" aria-label="ADT 의사코드">
-        <code>build(points)</code><span># 한 번 정리해 둔다</span>
-        <code>range_query(qx, qy, r):</code><span># 검색마다</span>
+    <div class="adt" data-in="3" style="gap:8px">
+      <h3 class="lbl">의사코드</h3>
+      <div class="pseudo" role="img" aria-label="build 의사코드">
+        <code>build(points)</code><span># 처음 한 번 정리해 둔다</span>
+      </div>
+      <div class="pseudo" role="img" aria-label="range_query 의사코드">
+        <code>range_query(qx, qy, r):</code><span># 검색할 때마다 실행</span>
         <code class="i1">for p in 원을 감싼 구역:</code><span># 구조마다 다르다</span>
         <code class="i2">if dx² + dy² ≤ r²:</code><span># 모두 같다</span>
         <code class="i3">결과에 p.id 추가</code><span></span>
@@ -505,9 +507,9 @@ button { font: inherit; color: inherit; touch-action: manipulation; }
 
 <section class="screen s-structs" data-id="structs" data-part="Python" aria-label="사용한 자료구조 8개">
   <div class="panel">
-    <h2 data-in="1">자료구조 8개: 기준선 2, 격자 3, 트리 3</h2>
+    <h2 data-in="1">자료구조 8개: 배열 2, 격자 3, 트리 3</h2>
     <div class="kinds" role="group" aria-label="자료구조 고르기" data-in="2">
-      <p class="grp"><span>기준선</span><button class="chip" data-k="linear"><code>linear</code></button><button class="chip" data-k="sorted_x"><code>sorted_x</code></button></p>
+      <p class="grp"><span>배열</span><button class="chip" data-k="linear"><code>linear</code></button><button class="chip" data-k="sorted_x"><code>sorted_x</code></button></p>
       <p class="grp"><span>격자</span><button class="chip" data-k="grid_array"><code>grid_array</code></button><button class="chip" data-k="grid_hash"><code>grid_hash</code></button><button class="chip" data-k="zorder"><code>zorder</code><span class="new">수업 밖</span></button></p>
       <p class="grp"><span>트리</span><button class="chip" data-k="quadtree"><code>quadtree</code><span class="new">수업 밖</span></button><button class="chip" data-k="quadtree_pool"><code>quadtree_pool</code></button><button class="chip" data-k="kdtree"><code>kdtree</code><span class="new">수업 밖</span></button></p>
     </div>
@@ -541,8 +543,8 @@ button { font: inherit; color: inherit; touch-action: manipulation; }
     <table class="btab" data-in="2">
       <thead><tr><th>구조</th><th>묶음</th><th>평균 Big-O</th><th>특징</th></tr></thead>
       <tbody>
-        <tr><td><code>linear</code></td><td>기준선</td><td>O(N)</td><td>전부 훑기, 정답 기준</td></tr>
-        <tr class="g1"><td><code>sorted_x</code></td><td>기준선</td><td>O(log N + m)</td><td>x 띠만 본다</td></tr>
+        <tr><td><code>linear</code></td><td>배열</td><td>O(N)</td><td>전부 훑기, 정답 기준</td></tr>
+        <tr class="g1"><td><code>sorted_x</code></td><td>배열</td><td>O(log N + m)</td><td>x 띠만 본다</td></tr>
         <tr class="g2"><td><code>grid_array</code></td><td>격자</td><td>O(c + m)</td><td>빈 칸도 저장, 칸 번호를 계산</td></tr>
         <tr class="g2"><td><code>grid_hash</code></td><td>격자</td><td>O(c + m)</td><td>가게 있는 칸만, 해시</td></tr>
         <tr><td><code>zorder</code></td><td>격자</td><td>O(c log N + m)</td><td>가게 있는 칸만, 정렬 + 이진 탐색</td></tr>
@@ -1577,18 +1579,19 @@ function memLayout() {
   strip(26, 'C++: 점 1개 24B (id, x, y)가 바로 이어서 놓인다');
   for (let k = 0; k < 16; k++) ['id', 'x', 'y'].forEach((f, j) => { const x = k * 72 + j * 24; sv('rect', { x: x + 1, y: 27, width: 22, height: 30, rx: 3, class: k % 2 ? 'mm-c2' : 'mm-c1' }, svg); sv('text', { x: x + 12, y: 47, class: 'mm-t', 'text-anchor': 'middle' }, svg, f); });
   strip(100, 'Python: 리스트 3개에 8B 포인터만 이어서, id, x, y 값은 객체로 힙 여기저기');
-  // 리스트 3개: ids[], xs[], ys[]. 0번 점의 포인터 3개가 객체 3개를 가리킨다
-  const lists = [['ids[0]', 0], ['xs[0]', 170], ['ys[0]', 340]];
-  lists.forEach(([name, x0]) => {
-    sv('rect', { x: x0 + 1, y: 101, width: 56, height: 30, rx: 3, class: 'mm-p' }, svg); sv('text', { x: x0 + 29, y: 121, class: 'mm-t mm-on', 'text-anchor': 'middle' }, svg, name);
-    for (let k = 0; k < 3; k++) { sv('rect', { x: x0 + 60 + k * 32 + 1, y: 101, width: 30, height: 30, rx: 3, class: 'mm-p2' }, svg); sv('text', { x: x0 + 60 + k * 32 + 16, y: 121, class: 'mm-t mm-on', 'text-anchor': 'middle' }, svg, 'ptr'); }
+  // 리스트 3개: ids[], xs[], ys[]. 0번 점의 포인터 3개가 객체 3개를 가리킨다 ([1], [2]는 다음 점들의 포인터)
+  const lists = [['ids[0]', 0, 62], ['xs[0]', 168, 58], ['ys[0]', 332, 58]];
+  lists.forEach(([name, x0, w0]) => {
+    sv('rect', { x: x0 + 1, y: 101, width: w0, height: 30, rx: 3, class: 'mm-p' }, svg); sv('text', { x: x0 + 1 + w0 / 2, y: 121, class: 'mm-t mm-on', 'text-anchor': 'middle' }, svg, name);
+    for (let k = 1; k <= 2; k++) { const sx = x0 + w0 + 4 + (k - 1) * 34; sv('rect', { x: sx, y: 101, width: 32, height: 30, rx: 3, class: 'mm-p2' }, svg); sv('text', { x: sx + 16, y: 121, class: 'mm-t mm-on', 'text-anchor': 'middle' }, svg, `[${k}]`); }
+    sv('text', { x: x0 + w0 + 78, y: 121, class: 'mm-s', 'text-anchor': 'middle' }, svg, '…');
   });
   const objs = [[860, 'id: int 28B', 0], [600, 'x: float 24B', 1], [1040, 'y: float 24B', 2], [520, 'int', -1], [750, 'float', -1]];
   objs.forEach(([x, f, from]) => {
     const w = from >= 0 ? 112 : 52;
     sv('rect', { x, y: 101, width: w, height: 30, rx: 3, class: from >= 0 ? 'mm-o' : 'mm-o2' }, svg);
     sv('text', { x: x + w / 2, y: 121, class: 'mm-t', 'text-anchor': 'middle' }, svg, f);
-    if (from >= 0) { const sx = lists[from][1] + 29, ex = x + w / 2; sv('path', { d: `M${sx} 134 C${sx} 168, ${ex} 168, ${ex} 134`, class: 'mm-a' }, svg); }
+    if (from >= 0) { const sx = lists[from][1] + 1 + lists[from][2] / 2, ex = x + w / 2; sv('path', { d: `M${sx} 134 C${sx} 168, ${ex} 168, ${ex} 134`, class: 'mm-a' }, svg); }
   });
 }
 
