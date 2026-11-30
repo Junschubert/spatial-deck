@@ -485,8 +485,8 @@ button { font: inherit; color: inherit; touch-action: manipulation; }
 
 <section class="screen s-problem" data-id="problem" data-part="Python" aria-label="문제와 ADT">
   <div class="panel">
-    <h2 data-in="1">반경 r 안의 가게 찾기는 후보를 줄이는 싸움이다</h2>
-    <p class="lead" data-in="2">서버는 105만 개의 가게를 들고 있고,<br>사용자는 주변 수십~수백 개의 가게만 받는다.</p>
+    <h2 data-in="1">반경 r 검색의 핵심은 후보를 얼마나 줄이느냐다</h2>
+    <p class="lead" data-in="2">서버는 105만 곳의 가게를 들고 있고,<br>사용자는 주변 수십~수백 곳만 받는다.</p>
     <div class="adt" data-in="3" style="gap:8px">
       <h3 class="lbl">의사코드</h3>
       <div class="pseudo" role="img" aria-label="build 의사코드">
@@ -511,7 +511,7 @@ button { font: inherit; color: inherit; touch-action: manipulation; }
     <div class="kinds" role="group" aria-label="자료구조 고르기" data-in="2">
       <p class="grp"><span>배열</span><button class="chip" data-k="linear"><code>linear</code></button><button class="chip" data-k="sorted_x"><code>sorted_x</code></button></p>
       <p class="grp"><span>격자</span><button class="chip" data-k="grid_array"><code>grid_array</code></button><button class="chip" data-k="grid_hash"><code>grid_hash</code></button><button class="chip" data-k="zorder"><code>zorder</code><span class="new">수업 밖</span></button></p>
-      <p class="grp"><span>트리</span><button class="chip" data-k="quadtree"><code>quadtree</code><span class="new">수업 밖</span></button><button class="chip" data-k="quadtree_pool"><code>quadtree_pool</code></button><button class="chip" data-k="kdtree"><code>kdtree</code><span class="new">수업 밖</span></button></p>
+      <p class="grp"><span>트리</span><button class="chip" data-k="quadtree"><code>quadtree</code><span class="new">수업 밖</span></button><button class="chip" data-k="quadtree_pool"><code>quadtree_pool</code><span class="new">수업 밖</span></button><button class="chip" data-k="kdtree"><code>kdtree</code><span class="new">수업 밖</span></button></p>
     </div>
     <div class="sel" data-in="3"><p class="name" id="st-name"></p><p class="desc" id="st-desc"></p><p class="sym"><b id="st-bigo"></b>N = 가게 수, c = 연 칸 수, m = 거리를 잰 후보 수</p></div>
     <div data-in="3"><h3 class="lbl" id="st-store-h">데이터의 물리적 배치 (메모리)</h3><canvas id="st-store" width="496" height="64" aria-label="데이터의 물리적 배치"></canvas><p class="soft" id="st-store-t" style="font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis"></p></div>
@@ -544,13 +544,13 @@ button { font: inherit; color: inherit; touch-action: manipulation; }
       <thead><tr><th>구조</th><th>묶음</th><th>평균 Big-O</th><th>특징</th></tr></thead>
       <tbody>
         <tr><td><code>linear</code></td><td>배열</td><td>O(N)</td><td>전부 훑기, 정답 기준</td></tr>
-        <tr class="g1"><td><code>sorted_x</code></td><td>배열</td><td>O(log N + m)</td><td>x 띠만 본다</td></tr>
+        <tr class="g1"><td><code>sorted_x</code></td><td>배열</td><td>O(log N + m)</td><td>x 띠 구간만 검색</td></tr>
         <tr class="g2"><td><code>grid_array</code></td><td>격자</td><td>O(c + m)</td><td>빈 칸도 저장, 칸 번호를 계산</td></tr>
         <tr class="g2"><td><code>grid_hash</code></td><td>격자</td><td>O(c + m)</td><td>가게 있는 칸만, 해시</td></tr>
         <tr><td><code>zorder</code></td><td>격자</td><td>O(c log N + m)</td><td>가게 있는 칸만, 정렬 + 이진 탐색</td></tr>
         <tr class="g1"><td><code>quadtree</code></td><td>트리</td><td>O(log N + m)</td><td>몰린 곳만 4등분</td></tr>
         <tr class="g1"><td><code>quadtree_pool</code></td><td>트리</td><td>O(log N + m)</td><td>같은 트리를 배열에 모음</td></tr>
-        <tr class="g1"><td><code>kdtree</code></td><td>트리</td><td>O(log N + m)</td><td>x, y 번갈아 반씩</td></tr>
+        <tr><td><code>kdtree</code></td><td>트리</td><td>O(√N + m)</td><td>x, y 번갈아 반씩</td></tr>
       </tbody>
     </table>
     <p class="note">N = 가게 수, c = 연 칸 수, m = 거리를 잰 후보 수. 같은 색 줄은 Big-O가 같다</p>
@@ -562,10 +562,10 @@ button { font: inherit; color: inherit; touch-action: manipulation; }
     <h2 data-in="1">결론 네 가지부터</h2>
     <p class="lead" data-in="2">Big-O가 같아도 노드를 놓는 자리, 빈 칸 저장, 데이터의 특성, 언어가 결과를 바꿨다.</p>
     <div class="tiles">
-      <div class="tile t1" data-in="2"><span class="fig">2.3~2.8배</span><p class="k">노드를 모으느냐 흩느냐가 속도를 바꾼다<span>C++에서 노드가 흩어진 <code>quadtree</code>는 <code>grid_array</code>, <code>quadtree_pool</code>보다 2.3~2.8배 느렸다.</span></p></div>
-      <div class="tile" data-in="3"><span class="fig">1/33</span><p class="k">빈 칸을 저장하느냐가 메모리를 바꾼다<span>점이 없는 칸을 버리면 메모리가 C++ 1/8, Python 1/33로 줄어든다.</span></p></div>
+      <div class="tile t1" data-in="2"><span class="fig">2.3~2.8배</span><p class="k">노드를 모아 두느냐 흩어 두느냐가 속도를 가른다<span>C++에서 노드가 흩어진 <code>quadtree</code>는 <code>grid_array</code>, <code>quadtree_pool</code>보다 2.3~2.8배 느렸다.</span></p></div>
+      <div class="tile" data-in="3"><span class="fig">1/33</span><p class="k">빈 칸 처리 방식이 메모리를 좌우한다<span>가게가 없는 칸을 버리면 메모리가 C++ 1/8, Python 1/33로 줄어든다.</span></p></div>
       <div class="tile" data-in="4"><span class="fig">5.9배 → 비슷</span><p class="k">데이터의 특성이 순위를 바꾼다<span>균등 난수에서 5.9배 빨랐던 격자가 실제 서울에서는 쿼드트리와 성능이 비슷해졌다.</span></p></div>
-      <div class="tile" data-in="5"><span class="fig">27~135배</span><p class="k">Python이 C++보다 느리다<span>같은 구조를 Python으로 짜면 27~135배 느렸다.</span></p></div>
+      <div class="tile" data-in="5"><span class="fig">27~135배</span><p class="k">구현 언어가 기본 속도를 가른다<span>같은 구조를 Python으로 짜면 C++보다 27~135배 느렸다.</span></p></div>
     </div>
     <p class="note">측정 6,344건 모두 정답 검증 통과, 핵심 수치는 CPU 코어 고정 10회 중앙값</p>
   </div>
@@ -585,7 +585,7 @@ button { font: inherit; color: inherit; touch-action: manipulation; }
         <div class="bar hi"><span class="lab"><code>grid_array</code></span><span class="track"><span class="fill" style="width:77%"></span></span><span class="val">476</span></div>
         <div class="bar"><span class="lab"><code>grid_hash</code></span><span class="track"><span class="fill" style="width:100%"></span></span><span class="val">618</span></div>
       </div>
-    <p class="lead" style="margin-top:12px">트리와 <code>grid_array</code>는 1.18배 차이로 대등하다.</p></div>
+    <p class="lead" style="margin-top:12px">트리와 <code>grid_array</code>는 1.18배 차이로 비슷하다.</p></div>
     <p class="note">코어 고정 10회 중앙값. <code>zorder</code> 502, <code>sorted_x</code> 2,758, <code>linear</code> 약 59,000µs(59ms)</p>
   </div>
 </section>
@@ -593,9 +593,9 @@ button { font: inherit; color: inherit; touch-action: manipulation; }
 <section class="screen s-realdata" data-id="realdata" data-part="Python" aria-label="실제 데이터">
   <div class="panel">
     <h2 data-in="1">실제 데이터에서만 드러난 두 가지</h2>
-    <div class="fact" data-in="2"><h3 class="ft"><b>1</b>가게가 몰리면 격자의 이점이 사라진다</h3><p class="lbl">점 5만 개를 지역 넓이에 고르게 뿌렸을 때와 실제 서울.<br>격자(<code>grid_array</code>, 칸 1km)가 <code>quadtree</code>보다 몇 배 빠른가</p><div class="bars dist" id="dist"></div></div>
+    <div class="fact" data-in="2"><h3 class="ft"><b>1</b>가게가 몰리면 격자의 이점이 사라진다</h3><p class="lbl">점 5만 개를 지역 넓이에 고르게 뿌렸을 때와 실제 서울.<br>격자(<code>grid_array</code>, 칸 1km) ÷ <code>quadtree</code> 검색 시간 비율 (막대가 짧을수록 격자가 빠름)</p><div class="bars dist" id="dist"></div></div>
     <div class="fact" data-in="3"><h3 class="ft"><b>2</b>같은 건물의 가게는 좌표가 같다</h3><p>좌표가 겹치는 가게가 62.7만 곳(60%)이다. 한 점에 331곳이 몰린 곳은 4등분해도 나뉘지 않아, 최대 깊이 20에서 멈췄다 (강제 리프 644개, N=100만).</p></div>
-    <p class="note">C++, 반경 1km. 막대 = 격자 시간 ÷ 쿼드트리 시간, 세로선(1)보다 짧으면 격자가 빠르다. 1.5배 이내는 대등으로 본다</p>
+    <p class="note">C++, 반경 1km. 막대 = 격자 시간 ÷ 쿼드트리 시간, 세로선(1)보다 짧으면 격자가 빠르다. 1.5배 이내는 큰 차이 없는 것으로 본다</p>
   </div>
   <div class="mapbar"><button class="fbtn" id="rd-real" aria-pressed="true">실제 데이터</button><button class="fbtn" id="rd-uni" aria-pressed="false">균등 난수로 바꾸기</button></div>
   <p class="mapnote">원이 클수록 한 좌표에 가게가 많이 몰려 있다. 주황은 32곳이 넘는 좌표다.</p>
@@ -609,10 +609,10 @@ button { font: inherit; color: inherit; touch-action: manipulation; }
       <div class="bars" id="ratio-bars" data-in="2"></div>
       <div style="display:grid;gap:12px;align-content:start">
         <div class="fact" data-in="3"><span class="big">검색 27~135배</span>C++은 연속으로 놓인 값을 기계어로 바로 읽는다. Python은 반복할 때마다 인터프리터가 객체를 따라가 타입을 확인한다. 반복이 가장 단순한 <code>linear</code>에서 차이가 가장 컸다.</div>
-        <div class="fact" data-in="4"><span class="big">만들기 2.5~35배</span>일을 C로 짜인 내장 함수에 얼마나 맡기느냐로 갈린다. <code>kdtree</code>는 대부분 정렬이라(<code>sort</code>는 C 구현) 3.5배, <code>grid_array</code>는 점마다 칸 번호를 Python 반복문으로 계산해 35배였다.</div>
+        <div class="fact" data-in="4"><span class="big">구축 2.5~35배</span>C로 구현된 내장 함수를 얼마나 쓰느냐에 따라 달라진다. <code>kdtree</code>는 대부분 정렬이라(<code>sort</code>는 C 구현) 3.5배, <code>grid_array</code>는 점마다 칸 번호를 Python 반복문으로 계산해 35배였다.</div>
       </div>
     </div>
-    <p class="note">Python ÷ C++, N=10만, 반경 1km, 5회 중앙값. 격자와 트리끼리는 27~40배로 1.5배 이내</p>
+    <p class="note">Python ÷ C++, N=10만, 반경 1km, 코어 고정 10회 중앙값. 격자와 트리끼리는 27~40배로 1.5배 이내</p>
   </div>
 </section>
 
@@ -622,7 +622,7 @@ button { font: inherit; color: inherit; touch-action: manipulation; }
     <div data-in="2"><h3 style="font-size:19px;margin-bottom:8px">C++, N=100만, 반경 1km (µs, 짧을수록 빠름)</h3><div class="bars">
       <div class="bar hi"><span class="lab"><code>grid_array</code></span><span class="track"><span class="fill" style="width:43%"></span></span><span class="val">5.7</span></div>
       <div class="bar dk"><span class="lab"><code>quadtree</code></span><span class="track"><span class="fill" style="width:100%"></span></span><span class="val">13.3</span></div></div></div>
-    <p data-in="3" style="font-size:19px">Python에서는 <code>quadtree</code> 404µs, <code>grid_array</code> 476µs로 대등했다.</p>
+    <p data-in="3" style="font-size:19px">Python에서는 <code>quadtree</code> 404µs, <code>grid_array</code> 476µs로 비슷했다.</p>
     <p class="lead" data-in="4">알고리즘도 데이터도 같은데, 왜 C++에서만?</p>
     <p class="note">코어 고정 10회 중앙값</p>
   </div>
@@ -668,7 +668,7 @@ button { font: inherit; color: inherit; touch-action: manipulation; }
       <svg id="leaf-svg" viewBox="0 0 576 260" role="img" aria-label="리프 용량 1, 4, 8, 16, 32, 64에서 리프 1 대비 검색 시간. 세 구현 모두 32 부근에서 바닥"></svg>
     </div>
     <div class="row2" data-in="3">
-      <div><h3 style="font-size:19px">14배와 8.5배의 차이가 캐시 몫</h3><p style="font-size:17px">노드가 줄면 흩어진 노드의 캐시 미스도 줄어든다.</p></div>
+      <div><h3 style="font-size:19px">14배와 8.5배의 차이가 바로 캐시 효과</h3><p style="font-size:17px">노드가 줄면 흩어진 노드의 캐시 미스도 줄어든다.</p></div>
       <div><h3 style="font-size:19px">Python은 7배</h3><p style="font-size:17px">점 하나 확인하는 비용이 비싸서 덜 줄어든다.</p></div>
     </div>
     <p class="note">세로: 리프 1일 때 대비 검색 시간 (로그). 서울, 반경 1km, 5회 중앙값</p>
@@ -679,14 +679,14 @@ button { font: inherit; color: inherit; touch-action: manipulation; }
 
 <section class="screen s-cellmap" data-id="cellmap" data-part="C++" aria-label="빈 칸 문제의 해답">
   <div class="panel">
-    <h2 data-in="1">빈 칸을 버리면 메모리는 1/8~1/33, 대신 검색 속도를 내준다</h2>
+    <h2 data-in="1">빈 칸을 버리면 메모리는 1/8~1/33, 대신 검색이 느려진다</h2>
     <div class="gridrep">
       <div class="gr-map" data-in="2"><h3 class="lbl">같은 지도 8 × 4칸</h3><svg id="gr-map" viewBox="0 0 261 134" role="img" aria-label="8 × 4칸 지도. 가게가 있는 칸은 5개뿐"></svg><p>위 숫자는 칸 번호, 아래 굵은 숫자는 칸 안의 가게 수. 빈 칸 27개를 저장할 것인가, 수업의 희소 행렬과 같은 문제다.</p></div>
       <div class="gr-col" data-in="2"><h3><code>grid_array</code></h3><svg id="gr-ga" viewBox="0 0 256 132" role="img" aria-label="칸 32개 전부 자리를 잡고, 점은 칸 순서대로 연속"></svg><span class="big">23.6MB</span><p class="q">검색 0.67µs, 가장 빠름</p><p class="py">Python 210.8MB</p></div>
-      <div class="gr-col" data-in="3"><h3><code>grid_hash</code></h3><svg id="gr-gh" viewBox="0 0 256 132" role="img" aria-label="점 있는 칸 5개만, 목록이 메모리 여기저기"></svg><span class="big">5.0MB</span><p class="q">검색 1.77µs, 2.6배</p><p class="py">Python 15.6MB</p></div>
-      <div class="gr-col" data-in="4"><h3><code>zorder</code></h3><svg id="gr-z" viewBox="0 0 256 132" role="img" aria-label="점 있는 칸 번호 5개를 정렬해 한 줄로, 점도 연속"></svg><span class="big">2.8MB</span><p class="q">검색 3.42µs, 5.1배</p><p class="py">Python 6.4MB</p></div>
+      <div class="gr-col" data-in="3"><h3><code>grid_hash</code></h3><svg id="gr-gh" viewBox="0 0 256 132" role="img" aria-label="가게 있는 칸 5개만, 목록이 메모리 여기저기"></svg><span class="big">5.0MB</span><p class="q">검색 1.77µs, 2.6배</p><p class="py">Python 15.6MB</p></div>
+      <div class="gr-col" data-in="4"><h3><code>zorder</code></h3><svg id="gr-z" viewBox="0 0 256 132" role="img" aria-label="가게 있는 칸 번호 5개를 정렬해 한 줄로, 점도 연속"></svg><span class="big">2.8MB</span><p class="q">검색 3.42µs, 5.1배</p><p class="py">Python 6.4MB</p></div>
     </div>
-    <p class="note">C++ N=10만, 칸 250m, 반경 1km. 원본 점 데이터는 2.4MB. 칸이 1km면 <code>zorder</code> 대가는 1.7배, Python은 2.1배. 키는 설명을 위해 칸 번호로 그렸다</p>
+    <p class="note">C++ N=10만, 칸 250m, 반경 1km. 원본 점 데이터는 2.4MB. 같은 250m 칸에서 Python 검색 대가는 2.1배, 칸이 1km면 C++ 1.7배·Python 1.8배. 키는 설명을 위해 칸 번호로 그렸다</p>
   </div>
 </section>
 
@@ -694,10 +694,10 @@ button { font: inherit; color: inherit; touch-action: manipulation; }
   <div class="panel">
     <h2 data-in="1">자료구조 선택에 정답은 없다</h2>
     <div class="places" data-in="2">
-      <div class="place"><svg class="pin"><use href="#i-pin"/></svg><div><p class="t">가게가 고르게 퍼진 곳</p><p class="s">격자가 트리보다 빠르다. 균등 분포에서 최대 5.9배</p></div><p class="v"><code>grid_array</code></p></div>
-      <div class="place"><svg class="pin"><use href="#i-pin"/></svg><div><p class="t">가게가 한곳에 몰린 곳</p><p class="s">격자와 트리가 1.5배 이내로 대등. 단 C++ 포인터 트리는 제외</p></div><p class="v">차이 작음</p></div>
-      <div class="place"><svg class="pin"><use href="#i-pin"/></svg><div><p class="t">메모리가 부족할 때</p><p class="s">메모리 C++ 1/8, Python 1/33. 대신 검색이 느려진다</p></div><p class="v"><code>zorder</code></p></div>
-      <div class="place"><svg class="pin"><use href="#i-pin"/></svg><div><p class="t">Python에서</p><p class="s">검색 대등, 구축은 <code>grid_array</code>가 약 8배 빠름</p></div><p class="v">격자 또는 트리</p></div>
+      <div class="place"><svg class="pin"><use href="#i-pin"/></svg><div><p class="t">가게가 고르게 퍼진 곳</p><p class="s">격자가 트리보다 빠름 (균등 분포에서 최대 5.9배)</p></div><p class="v"><code>grid_array</code></p></div>
+      <div class="place"><svg class="pin"><use href="#i-pin"/></svg><div><p class="t">가게가 한곳에 몰린 곳</p><p class="s">격자와 트리가 1.5배 이내로 비슷함 (단 C++ 포인터 <code>quadtree</code> 제외)</p></div><p class="v">차이 작음</p></div>
+      <div class="place"><svg class="pin"><use href="#i-pin"/></svg><div><p class="t">메모리가 부족할 때</p><p class="s">메모리 C++ 1/8, Python 1/33 (대신 검색이 느려짐)</p></div><p class="v"><code>zorder</code></p></div>
+      <div class="place"><svg class="pin"><use href="#i-pin"/></svg><div><p class="t">Python에서</p><p class="s">검색은 비슷함, 구축은 <code>grid_array</code>가 약 8배 빠름</p></div><p class="v">격자 또는 트리</p></div>
     </div>
     <p class="closing" data-in="3">Big-O는 출발점이다. 데이터의 분포와 면적을 먼저 보고, 언어의 메모리 구조에 맞는 자료구조를 고른다.</p>
   </div>
@@ -788,8 +788,8 @@ button { font: inherit; color: inherit; touch-action: manipulation; }
   <div class="fact"><b>분석 대상은 표현 방식</b><br>키 공식이 아니라 "정렬 배열"을 분석했다. 가까운 칸끼리 가깝게 놓이는 Z-order의 장점은 측정하지 않았다.</div></div>
 </section>
 
-<section class="screen" data-id="qa-pymem" data-part="Q&amp;A" data-hidden data-q="Python 메모리 숫자는 무엇을 잰 것인가?" aria-label="Python linear 메모리">
-  <div class="panel"><h2>Python 메모리 숫자는 무엇을 잰 것인가?</h2>
+<section class="screen" data-id="qa-pymem" data-part="Q&amp;A" data-hidden data-q="Python 메모리 숫자는 무엇을 쟀나?" aria-label="Python linear 메모리">
+  <div class="panel"><h2>Python 메모리 숫자는 무엇을 쟀나?</h2>
   <div class="fact"><span class="big">24B / 점</span>tracemalloc은 build가 새로 만든 것만 잰다: 포인터 list 3개</div>
   <div class="fact"><span class="big">약 100B / 점</span>로딩 때 만든 float, int 객체까지 포함한 총량. C++ 24B의 약 4배</div>
 <div class="fact"><span class="big">78.5MB</span><code>grid_hash</code>만 점마다 (id, x, y) 튜플을 새로 만든다. 나머지는 리스트 3개에 따로 담는다 (N=100만)</div></div>
@@ -1348,7 +1348,7 @@ const INFO = {
   quadtree_pool: ['쿼드트리 풀: 같은 트리를 배열에 모아서 (C++만)', '쿼드트리와 같은 트리를 만들되, 노드는 노드 배열에, 점은 점 배열에 모아 둔다.', '나누는 규칙, 검색 순서, Big-O는 쿼드트리와 같다. 메모리에 놓인 자리만 다르다.'],
   kdtree: ['k-d 트리: x, y를 번갈아 반씩', 'x와 y를 번갈아 기준으로, 양쪽 가게 수가 같아지는 선에서 반씩 나눈다. 리프에 32곳까지 담는다.', ''],
 };
-const BIGO = { linear: 'O(N)', sorted_x: 'O(log N + m)', grid_array: 'O(c + m)', grid_hash: 'O(c + m)', zorder: 'O(c log N + m)', quadtree: 'O(log N + m)', quadtree_pool: 'O(log N + m)', kdtree: 'O(log N + m)' };
+const BIGO = { linear: 'O(N)', sorted_x: 'O(log N + m)', grid_array: 'O(c + m)', grid_hash: 'O(c + m)', zorder: 'O(c log N + m)', quadtree: 'O(log N + m)', quadtree_pool: 'O(log N + m)', kdtree: 'O(√N + m)' };
 const PARAM = { grid_array: 1000, grid_hash: 1000, zorder: 1000, quadtree: 32, quadtree_pool: 32, kdtree: 32 };
 
 function structsScreen() {
@@ -1618,9 +1618,9 @@ function zCurve() {
   draw(cells.find(c => c.x === 3 && c.y === 1));
 }
 
-// ---------- 실제 데이터: 분포별 격자 ÷ k-d (C++, 반경 1km) ----------
+// ---------- 실제 데이터: 분포별 격자 ÷ quadtree (C++, 반경 1km) ----------
 function distBars() {
-  const rows = [['도 지역 넓이', '고르게, 결과 0.6곳', 0.17, '격자 5.9배 빠름'], ['경기 넓이', '고르게, 결과 9.9곳', 0.34, '격자 2.9배 빠름'], ['서울 넓이', '고르게, 결과 161곳', 0.98, '격자 1.02배, 대등'], ['실제 서울', '몰려서, 결과 519곳', 1.11, '트리 1.11배, 대등']], max = 1.6;
+  const rows = [['도 지역 넓이', '고르게, 결과 0.6곳', 0.17, '격자 5.9배 빠름'], ['경기 넓이', '고르게, 결과 9.9곳', 0.34, '격자 2.9배 빠름'], ['서울 넓이', '고르게, 결과 161곳', 0.98, '격자 1.02배, 비슷'], ['실제 서울', '몰려서, 결과 519곳', 1.11, '트리 1.11배, 비슷']], max = 1.6;
   $('dist').innerHTML = rows.map(([a, b, v, verdict], i) => `<div class="bar${i === 3 ? ' hi' : ''}"><span class="lab">${a}<small>${b}</small></span><span class="track"><span class="fill" style="width:${(v / max * 100).toFixed(1)}%"></span><span class="ref" style="left:${(100 / max).toFixed(1)}%"></span></span><span class="val">${verdict}</span></div>`).join('');
 }
 
@@ -1640,7 +1640,7 @@ function cellmapScreen() {
     const pos = [[0, 26], [128, 26], [56, 62], [160, 96], [0, 104]];
     keys.forEach((k, i) => { const [x, y] = pos[i]; sv('rect', { x, y, width: 28, height: 24, rx: 3, class: 'st-key' }, svg); sv('text', { x: x + 14, y: y + 17, class: 'st-num', 'text-anchor': 'middle' }, svg, k);
       for (let j = 0; j < OCC[k]; j++) sv('rect', { x: x + 32 + j * 16, y: y + 1, width: 14, height: 22, rx: 2, class: 'st-pt' }, svg); }); }
-  { const svg = $('gr-z'); sv('text', { x: 0, y: 14, class: 'st-txt' }, svg, 'keys[ ] 점 있는 칸만, 정렬');
+  { const svg = $('gr-z'); sv('text', { x: 0, y: 14, class: 'st-txt' }, svg, 'keys[ ] 가게 있는 칸만, 정렬');
     keys.forEach((k, i) => { sv('rect', { x: i * 34, y: 24, width: 30, height: 24, rx: 3, class: 'st-key' }, svg); sv('text', { x: i * 34 + 15, y: 41, class: 'st-num', 'text-anchor': 'middle' }, svg, k); });
     pts(svg, 96); }
 }
@@ -1649,7 +1649,7 @@ function cellmapScreen() {
 function ratioBars() {
   const rows = [['linear', 135, 2.5], ['sorted_x', 57, 4.8], ['grid_hash', 40, 4.3], ['grid_array', 37, 35], ['zorder', 30, 17], ['quadtree', 27, 18], ['kdtree', 27, 3.5]];
   const el = $('ratio-bars');
-  el.innerHTML = `<div class="bar" style="grid-template-columns:120px minmax(0,1fr) 64px 56px;font-size:14px;color:var(--muted)"><span>구현</span><span>C++이 Python보다 몇 배 빠른가 (검색)</span><span style="text-align:right">검색</span><span style="text-align:right">만들기</span></div>` +
+  el.innerHTML = `<div class="bar" style="grid-template-columns:120px minmax(0,1fr) 64px 56px;font-size:14px;color:var(--muted)"><span>구현</span><span>C++이 Python보다 몇 배 빠른가 (검색)</span><span style="text-align:right">검색</span><span style="text-align:right">구축</span></div>` +
     rows.map(([k, q, b]) => `<div class="bar${k === 'linear' ? ' dk' : ' hi'}" style="grid-template-columns:120px minmax(0,1fr) 64px 56px"><span class="lab"><code>${k}</code></span><span class="track"><span class="fill" style="width:${(q / 135 * 100).toFixed(1)}%"></span></span><span class="val">${q}배</span><span class="b2">${b}배</span></div>`).join('');
 }
 
