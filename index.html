@@ -701,23 +701,23 @@ button { font: inherit; color: inherit; touch-action: manipulation; }
 
 <section class="screen s-realdata" data-id="realdata" data-part="Python" aria-label="실제 데이터">
   <div class="panel">
-    <h2 data-in="1">실제 데이터에서만 드러난 두 가지</h2>
+    <h2 data-in="1">가게가 몰리면 격자의 이점이 사라진다</h2>
     <div class="fact" data-in="2">
       <div class="rd-head">
-        <h3 class="ft"><b>1</b>가게가 몰리면 격자의 이점이 사라진다</h3>
+        <h3 class="ft"><b>1</b>분포별 격자 ÷ 쿼드트리 검색 시간</h3>
         <div class="seg" role="group" aria-label="언어 선택">
           <button class="fbtn" data-dist="py" aria-pressed="true">Python</button>
           <button class="fbtn" data-dist="cpp" aria-pressed="false">C++</button>
         </div>
       </div>
-      <p class="lbl">점 5만 개 균등 분포 vs 실제 서울 (칸 1km)<br>격자(<code>grid_array</code>) ÷ <code>quadtree</code> 검색 시간 (짧을수록 격자가 빠름)</p>
+      <p class="lbl">점 5만 개 균등 분포 vs 실제 서울 (칸 1km, 짧을수록 격자가 빠름)</p>
       <div class="bars dist" id="dist"></div>
     </div>
-    <div class="fact" data-in="3"><h3 class="ft"><b>2</b>같은 건물의 가게는 좌표가 같다</h3><p>좌표가 겹치는 가게가 62.7만 곳(60%)이다. 한 점에 331곳이 몰린 곳은 4등분해도 나뉘지 않아, 최대 깊이 20에서 멈췄다 (강제 리프 644개, N=100만).</p></div>
+    <div class="fact" data-in="3"><h3 class="ft"><b>2</b>왜 몰리면 트리와 비슷해질까?</h3><p><b>흩어져 있을 때(0.6곳):</b> 거리 잴 점이 거의 없어, 칸 찾기가 빠른 격자가 압승한다.</p><p style="margin-top:5px"><b>몰려 있을 때(519곳):</b> 거리 계산이 시간 대부분이고, 격자는 큰 칸에 걸친 원 밖 번화가 가게까지 훑는 헛수고가 커져(트리는 잘게 나눠 건너뜀) 비슷해진다.</p></div>
     <p class="note" id="rd-note"></p>
   </div>
   <div class="mapbar"><button class="fbtn" id="rd-real" aria-pressed="true">실제 데이터</button><button class="fbtn" id="rd-uni" aria-pressed="false">균등 난수로 바꾸기</button></div>
-  <p class="mapnote">원이 클수록 한 좌표에 가게가 많이 몰려 있다. 주황은 32곳이 넘는 좌표다.</p>
+  <p class="mapnote">실제 서울은 번화가·같은 건물(좌표 중복 60%)에 몰린다. 주황은 한 좌표 32곳 초과(깊이 20 제한).</p>
 </section>
 
 <!-- ================= C++ ================= -->
