@@ -692,7 +692,7 @@ button { font: inherit; color: inherit; touch-action: manipulation; }
     </div>
     <p class="lead" data-in="3"><code>quadtree</code>(404µs)·<code>grid_array</code>(476µs)·<code>zorder</code>(502µs)가 모두 1.2배 안팎으로 비슷했다.</p>
     <div class="py-why" data-in="4">
-      <div class="fact"><b>① 시간 대부분은 거리 계산이다</b>칸 찾기는 전체의 10% 안팎이고, 약 90%가 점마다 거리를 재는 데 쓰인다. 결국 검색 시간은 거리 잴 점의 수가 좌우한다.</div>
+      <div class="fact"><b>① 시간 대부분은 거리 계산이다</b>칸 찾기는 전체의 6% 이하이고, 90% 이상이 점마다 거리를 재는 데 쓰인다. 결국 검색 시간은 거리 잴 점의 수가 좌우한다.</div>
       <div class="fact"><b>② 쿼드트리는 점이 약 38% 적지만, 탐색 비용이 상쇄한다</b>거리 잴 점은 쿼드트리(약 1,240개)가 격자(약 2,000개)보다 적지만, 노드 방문과 리프 90여 개 탐색이 이를 상쇄해 1.2배 안팎으로 비슷해졌다.</div>
     </div>
     <p class="note">코어 고정 10회 중앙값 (1.5배 이내는 비슷). <code>linear</code>(약 59ms)는 축 생략 표시. <code>quadtree_pool</code>은 C++ 전용</p>
