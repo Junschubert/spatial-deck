@@ -683,7 +683,7 @@ button { font: inherit; color: inherit; touch-action: manipulation; }
     </div>
     <p class="lead" data-in="3"><code>quadtree</code>(404µs)·<code>grid_array</code>(476µs)·<code>zorder</code>(502µs)가 모두 1.2배 안팎으로 비슷했다.</p>
     <div class="py-why" data-in="4">
-      <div class="fact"><b>① '칸 찾기'보다 '점 거리 계산'이 훨씬 많다</b>원 안 가게만 평균 935곳이다. 격자는 칸 9개, 쿼드트리는 리프 90여 개를 찾지만, 거리를 재는 점은 1,200~2,000개나 되어 공통 작업이 대부분이다.</div>
+      <div class="fact"><b>① '칸 찾기'는 격자가 빠르지만, '점 거리 계산'이 대부분</b>격자는 칸 9개만 찾고 점 ~2,000개를, 쿼드트리는 리프 90여 개를 찾고 점 ~1,240개를 잰다(원 안 평균 935곳). 두 장단이 상쇄되고 공통 거리 계산이 시간 대부분을 차지한다.</div>
       <div class="fact"><b>② Python에서는 메모리 배치 이점이 없다</b><code>list</code>도 내부가 포인터 배열이라, 값을 배열에 모아 두어도(<code>grid_array</code>·<code>zorder</code>) 포인터 트리(<code>quadtree</code>)와 메모리 접근 차이가 작다.</div>
     </div>
     <p class="note">코어 고정 10회 중앙값 (1.5배 이내는 비슷). <code>linear</code>(약 59ms)는 축 생략 표시. <code>quadtree_pool</code>은 C++ 전용</p>
