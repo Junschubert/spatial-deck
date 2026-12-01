@@ -667,6 +667,15 @@ button { font: inherit; color: inherit; touch-action: manipulation; }
   </div>
 </section>
 
+<section class="screen s-conclusion" data-id="b-data" data-part="Python" aria-label="결론 1 안내">
+  <div class="panel">
+    <h2 data-in="1">결론 1. 데이터의 특성이 순위를 바꾼다</h2>
+    <p class="lead" data-in="2">가게가 도심에 몰린 실제 데이터에서, 예상대로 <code>quadtree</code>가 가장 빨랐을까?</p>
+    <div class="tiles" data-tiles="0"></div>
+    <p class="note">결론 1 / 4 · 다음 화면에서 Python 결과로 확인한다</p>
+  </div>
+</section>
+
 <section style="--pw:640px" class="screen s-pyresult" data-id="pyresult" data-part="Python" aria-label="Python 결과">
   <div class="panel">
     <h2 data-in="1">Python에서는 공간 인덱스들이 비슷한 속도였다</h2>
@@ -690,15 +699,6 @@ button { font: inherit; color: inherit; touch-action: manipulation; }
   </div>
 </section>
 
-<section class="screen s-conclusion" data-id="b-data" data-part="Python" aria-label="결론 1 안내">
-  <div class="panel">
-    <h2 data-in="1">결론 1. 데이터의 특성이 순위를 바꾼다</h2>
-    <p class="lead" data-in="2">거리 잴 점의 수는 가게가 얼마나 몰렸느냐가 정한다. 가게가 고르게 퍼져 있었다면 결과가 같았을까?</p>
-    <div class="tiles" data-tiles="0"></div>
-    <p class="note">결론 1 / 4 · 다음 화면에서 실제 서울 데이터와 균등 난수를 비교한다</p>
-  </div>
-</section>
-
 <section class="screen s-realdata" data-id="realdata" data-part="Python" aria-label="실제 데이터">
   <div class="panel">
     <h2 data-in="1">가게가 몰리면 격자의 이점이 사라진다</h2>
@@ -713,7 +713,7 @@ button { font: inherit; color: inherit; touch-action: manipulation; }
       <p class="lbl">점 5만 개 균등 분포 vs 실제 서울 (칸 1km, 짧을수록 격자가 빠름)</p>
       <div class="bars dist" id="dist"></div>
     </div>
-    <div class="fact" data-in="3"><h3 class="ft"><b>2</b>왜 몰리면 트리와 비슷해질까?</h3><p><b>흩어져 있을 때(0.6곳):</b> 거리 잴 점이 거의 없어, 칸 찾기가 빠른 격자가 압승한다.</p><p style="margin-top:5px"><b>몰려 있을 때(519곳):</b> 거리 계산이 시간 대부분이고, 격자는 큰 칸에 걸친 원 밖 번화가 가게까지 훑는 헛수고가 커져(트리는 잘게 나눠 건너뜀) 비슷해진다.</p></div>
+    <div class="fact" data-in="3"><h3 class="ft"><b>2</b>왜 몰리면 트리와 비슷해질까?</h3><p><b>흩어져 있을 때(0.6곳):</b> 거리 잴 점이 거의 없어, 칸 찾기가 빠른 격자가 확실히 빠르다(Python 2배·C++ 5.9배).</p><p style="margin-top:5px"><b>몰려 있을 때(519곳):</b> 격자는 큰 칸에 걸친 원 밖 가게까지 훑어 후보가 폭증하지만, 쿼드트리는 잘게 쪼개 후보를 줄여 따라잡는다. 다만 트리 탐색 비용이 들어 크게 앞서지는 못하고 비슷해진다.</p></div>
     <p class="note" id="rd-note"></p>
   </div>
   <div class="mapbar"><button class="fbtn" id="rd-real" aria-pressed="true">실제 데이터</button><button class="fbtn" id="rd-uni" aria-pressed="false">균등 난수로 바꾸기</button></div>
@@ -2062,7 +2062,7 @@ function rootCompare() {
 }
 
 // ---------- 화면 넘기기, 검색창, 구간 칩 ----------
-const SECTIONS = [['문제와 구조', 'problem'], ['Python 결과', 'pyresult'], ['C++ 결과', 'b-lang'], ['결론', 'recommend'], ['Q&A', 'qa']];
+const SECTIONS = [['문제와 구조', 'problem'], ['Python 결과', 'b-data'], ['C++ 결과', 'b-lang'], ['결론', 'recommend'], ['Q&A', 'qa']];
 function deck() {
   const screens = [...document.querySelectorAll('.screen')];
   const meta = screens.map(s => ({ id: s.dataset.id, hidden: s.hasAttribute('data-hidden'), part: s.dataset.part }));
