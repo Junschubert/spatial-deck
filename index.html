@@ -683,8 +683,8 @@ button { font: inherit; color: inherit; touch-action: manipulation; }
     </div>
     <p class="lead" data-in="3"><code>quadtree</code>(404µs)·<code>grid_array</code>(476µs)·<code>zorder</code>(502µs)가 모두 1.2배 안팎으로 비슷했다.</p>
     <div class="py-why" data-in="4">
-      <div class="fact"><b>① '칸 찾기'는 격자가 빠르지만, '점 거리 계산'이 대부분</b>격자는 칸 9개만 찾고 점 ~2,000개를, 쿼드트리는 리프 90여 개를 찾고 점 ~1,240개를 잰다(원 안 평균 935곳). 두 장단이 상쇄되고 공통 거리 계산이 시간 대부분을 차지한다.</div>
-      <div class="fact"><b>② Python에서는 메모리 배치 이점이 없다</b><code>list</code>도 내부가 포인터 배열이라, 값을 배열에 모아 두어도(<code>grid_array</code>·<code>zorder</code>) 포인터 트리(<code>quadtree</code>)와 메모리 접근 차이가 작다.</div>
+      <div class="fact"><b>① 시간 대부분은 거리 계산이다</b>칸 찾기는 전체의 10% 안팎이고, 약 90%가 점마다 거리를 재는 데 쓰인다. 결국 검색 시간은 거리 잴 점의 수가 좌우한다.</div>
+      <div class="fact"><b>② 쿼드트리는 점이 약 38% 적지만, 탐색 비용이 상쇄한다</b>거리 잴 점은 쿼드트리(약 1,240개)가 격자(약 2,000개)보다 적지만, 노드 방문과 리프 90여 개 탐색이 이를 상쇄해 1.2배 안팎으로 비슷해졌다.</div>
     </div>
     <p class="note">코어 고정 10회 중앙값 (1.5배 이내는 비슷). <code>linear</code>(약 59ms)는 축 생략 표시. <code>quadtree_pool</code>은 C++ 전용</p>
   </div>
@@ -693,7 +693,7 @@ button { font: inherit; color: inherit; touch-action: manipulation; }
 <section class="screen s-conclusion" data-id="b-data" data-part="Python" aria-label="결론 1 안내">
   <div class="panel">
     <h2 data-in="1">결론 1. 데이터의 특성이 순위를 바꾼다</h2>
-    <p class="lead" data-in="2">균등 분포와 실제 서울 데이터에서는 어떤 차이가 날까?</p>
+    <p class="lead" data-in="2">거리 잴 점의 수는 가게가 얼마나 몰렸느냐가 정한다. 가게가 고르게 퍼져 있었다면 결과가 같았을까?</p>
     <div class="tiles" data-tiles="0"></div>
     <p class="note">결론 1 / 4 · 다음 화면에서 실제 서울 데이터와 균등 난수를 비교한다</p>
   </div>
@@ -779,7 +779,7 @@ button { font: inherit; color: inherit; touch-action: manipulation; }
       <div class="lane" id="ln-pool"><div class="ln-h"><h3><code>quadtree_pool</code></h3><span class="soft">나누는 규칙, 노드 수, Big-O는 그대로. 배열 두 개에 모아 둔다</span><span class="ev"></span><span class="cnt">새로 가져온 캐시 라인 <b>0</b></span></div><div class="cls" role="img" aria-label="풀 쿼드트리: 가까운 캐시 라인을 이어서 방문"></div><div class="spans pool"><span class="sp-nd">노드 배열: 노드만 모아 한 줄로</span><span class="sp-pt">점 배열: 리프의 점만 모아 한 줄로</span></div></div>
     </div>
     <div class="ctl" data-in="3"><button class="fbtn main" id="cl-next">다음 방문</button><button class="fbtn" id="cl-reset">처음으로</button><p id="cl-step" aria-live="polite">같은 검색: 루트에서 리프까지 내려간 뒤, 리프 안의 점을 읽는다</p></div>
-    <p class="note">개념도. 칸 하나 = 64B(캐시 라인), 점 2~3개 분량. CPU는 다음 줄을 미리 가져온다(프리페치). Python은 list도 포인터 배열이라 이 차이가 안 났다</p>
+    <p class="note">개념도. 칸 하나 = 64B(캐시 라인), 점 2~3개 분량. CPU는 다음 줄을 미리 가져온다(프리페치). Python은 세 구조 모두 로딩 때 만든 같은 숫자 객체를 가리켜 배치 조건이 같았다</p>
   </div>
 </section>
 
@@ -931,7 +931,7 @@ button { font: inherit; color: inherit; touch-action: manipulation; }
 
 <section class="screen" data-id="qa-nopool" data-part="Q&amp;A" data-hidden data-q="Python에는 왜 quadtree_pool이 없나?" aria-label="Python pool">
   <div class="panel"><h2>Python에는 왜 <code>quadtree_pool</code>이 없나?</h2>
-  <div class="fact"><b>list가 이미 포인터 배열</b><br>노드를 list 하나에 모아도 나란히 놓이는 건 포인터뿐, 값 객체는 흩어져 있다.</div>
+  <div class="fact"><b>list에 모아도 포인터만 나란히 놓인다</b><br>노드를 list 하나에 모아도 실제 좌표 float 객체는 로딩 때 자리에 그대로 남아 있어, 객체를 새로 복제하지 않는 한 C++ 같은 연속 배치 효과를 얻기 어렵다.</div>
   <div class="fact"><b>순수 Python 컨테이너로 통일</b><br>array 모듈이나 numpy는 내부가 C 배열이라 비교 조건이 달라진다.</div></div>
 </section>
 
@@ -955,11 +955,12 @@ button { font: inherit; color: inherit; touch-action: manipulation; }
   <div class="fact"><b>분석 대상은 표현 방식</b><br>키 공식이 아니라 "정렬 배열"을 분석했다. 가까운 칸끼리 가깝게 놓이는 Z-order의 장점은 측정하지 않았다.</div></div>
 </section>
 
-<section class="screen" data-id="qa-pymem" data-part="Q&amp;A" data-hidden data-q="Python 메모리 숫자는 무엇을 쟀나?" aria-label="Python linear 메모리">
-  <div class="panel"><h2>Python 메모리 숫자는 무엇을 쟀나?</h2>
-  <div class="fact"><span class="big">24B / 점</span>tracemalloc은 build가 새로 만든 것만 잰다: 포인터 list 3개</div>
-  <div class="fact"><span class="big">약 100B / 점</span>로딩 때 만든 float, int 객체까지 포함한 총량. C++ 24B의 약 4배</div>
-<div class="fact"><span class="big">78.5MB</span><code>grid_hash</code>만 점마다 (id, x, y) 튜플을 새로 만든다. 나머지는 리스트 3개에 따로 담는다 (N=100만)</div></div>
+<section class="screen" data-id="qa-pymem" data-part="Q&amp;A" data-hidden data-q="Python 메모리 숫자와 배치 효과는?" aria-label="Python linear 메모리">
+  <div class="panel" style="gap:10px"><h2>Python 메모리 숫자와 배치 효과는?</h2>
+  <div class="fact" style="padding:12px 18px"><span class="big" style="font-size:32px">24B / 약 100B</span><code>tracemalloc</code>은 build가 새로 만든 포인터 list 3개(24B/점)만 잰다. 로딩 때 만든 float·int 객체까지 합치면 점당 약 100B(C++의 약 4배)다.</div>
+  <div class="fact" style="padding:12px 18px"><span class="big" style="font-size:32px">배치 조건 동일</span>Python에서 세 구조가 비슷했던 이유 중 하나: 모두 로딩 때 만든 같은 숫자 객체를 가리켜 메모리 배치 조건이 같았다.</div>
+  <div class="fact" style="padding:12px 18px"><span class="big" style="font-size:32px">배치만으로 2.1배</span>별도 실험에서 <code>grid_array</code>의 좌표 float 객체만 칸 순서대로 연속 배치 vs 무작위 분산으로 바꾸자 검색 시간이 <b>2.1배</b> 차이 났다. Python도 객체 배치에 민감하다.</div>
+  <p class="note">참고: <code>grid_hash</code>만 점마다 (id, x, y) 튜플을 새로 만들어 78.5MB (N=100만). 배치 실험은 비율만 참고</p></div>
 </section>
 
 <section style="--pw:700px" class="screen" data-id="qa-pytrials" data-part="Q&amp;A" data-hidden data-q="Python에서만 나온 이상한 숫자는?" aria-label="Python 시행착오">
